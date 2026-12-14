@@ -2230,3 +2230,6 @@ body:not(.fs-home) .cta-sec .ab-cta .t-k{color:#fcd435}
 /* GCC page: "Includes" chips sit below the bullet points */
 .gc-copy .sx-cols{grid-template-columns:1fr;gap:22px}
 .gc-copy .sx-cols .sl-ticks li{white-space:normal}
+
+/* Make the hidden attribute work on buttons (Services page enquiry buttons) */
+.bn-btn[hidden]{display:none!important}

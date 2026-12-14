@@ -2497,3 +2497,8 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 .gc-f:focus-within,.gc-f:has(.cs.open){border-color:#2c3c8c}
 .gc-f.err{border-color:#d93636}
 @media (max-width:760px){.gc-f{padding:7px 14px 4px}}
+
+/* GCC form heading: always two lines */
+.gc-form{container-type:inline-size}
+.gc-form h2{font-size:min(32px,7cqi)!important;line-height:1.15}
+.gc-form h2 .nw{display:block;white-space:nowrap}

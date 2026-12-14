@@ -235,7 +235,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     const fld=(id,lbl,attrs,full)=>`<div class="fld${full?' full':''}"><label for="${id}">${lbl} *</label>${attrs}</div>`;
     d.innerHTML=`<form class="jv-box" novalidate>
       <button type="button" class="jv-x" aria-label="Close">&times;</button>
-      <h2 id="jvTitle">Build Together with Kortex</h2>
+      <h2 id="jvTitle">Build Together With Kortex</h2>
       <p class="jv-lead">Share your project requirements and partnership model. Our team will explore the right next steps with you.</p>
       <div class="ct-fields jv-fields">
         ${fld('jv-name','Full Name','<input id="jv-name" name="name" required autocomplete="name">')}

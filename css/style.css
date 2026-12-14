@@ -2472,3 +2472,5 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 /* Mobile menu: full-width email button under the phone numbers */
 .mnav-phones .mnav-mail{grid-column:1/-1;font-size:14.5px}
 .mnav-phones .mnav-mail svg{width:18px;height:18px;flex:none;fill:none;stroke:#3d4fa3;stroke-width:1.8}
+.ct-info .tile:not(.t-ink) .ci-list svg.flag{box-shadow:0 0 0 1px rgba(11,20,48,.15)}
+.ct-info .tile:first-child .ci-list{gap:18px}

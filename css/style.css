@@ -2405,3 +2405,11 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
   .fs-copy-main .bn-actions .bn-btn{height:42px!important;padding:0 14px!important;font-size:13.5px!important;white-space:nowrap}
 }
 @media (max-width:640px){.fs-copy-main .bn-actions{flex-wrap:wrap}}
+/* Home slider (mobile): tighter line height in the hero copy */
+@media (max-width:640px){
+  .fs-copy h1,.fs-copy h2{line-height:1.08!important}
+  .fs-copy .fs-lead{line-height:1.4}
+  .fs-copy .fs-lead p{margin-bottom:8px}
+  .fs-copy .fs-lead ul{gap:2px 22px;margin-top:0}
+  .fs-copy .fs-lead li{padding-top:1px;padding-bottom:1px}
+}

@@ -2451,3 +2451,21 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 .cs-list li{padding:10px 12px;border-radius:9px;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.35}
 .cs-list li.act,.cs-list li:hover{background:#f1f3f8}
 .cs-list li[aria-selected="true"]{font-weight:600;color:#2c3c8c;background:#eef1fa}
+
+/* Mobile menu: phone numbers as pills, side by side */
+.mnav-phones{flex-direction:row;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:22px}
+.mnav-phones a{justify-content:center;gap:7px;height:46px;padding:0 8px;border-radius:999px;background:#fff;border:1px solid #dfe3ea;box-shadow:0 6px 16px -12px rgba(11,20,48,.35);font-size:13.5px;white-space:nowrap;letter-spacing:-.01em}
+.mnav-phones a:active{background:#f1f3f8}
+.mnav-phones svg.flag{width:19px;height:13px}
+@media (max-width:374px){.mnav-phones a{font-size:12px;gap:5px;padding:0 6px}.mnav-phones svg.flag{width:16px;height:11px}}
+
+/* Contact "Prefer To Talk?": numbers side by side on all screens */
+.ct-quick .ct-calls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ct-quick .ct-calls .bn-btn{justify-content:center;padding:0 12px;gap:8px;white-space:nowrap;font-size:14.5px;letter-spacing:-.01em}
+.ct-quick .ct-calls .bn-btn>svg:not(.flag){display:none}
+@media (max-width:640px){
+  .ct-quick .ct-calls{gap:6px;flex-direction:row}
+  .ct-quick .ct-calls .bn-btn{height:46px;padding:0 8px;gap:6px;font-size:12.5px}
+  .ct-quick .ct-calls svg.flag{width:18px;height:12px}
+}
+@media (max-width:374px){.ct-quick .ct-calls .bn-btn{font-size:11.5px;padding:0 5px;gap:4px}.ct-quick .ct-calls svg.flag{width:15px;height:10px}}

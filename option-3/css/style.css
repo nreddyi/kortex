@@ -2211,3 +2211,6 @@ body:has(#paths) .hub-sec{padding-bottom:36px;margin-bottom:0}
   .ab2 .t-fact[style*="grid-area:f"]{gap:12px;padding-left:16px;padding-right:16px}
   .ab2 .t-fact[style*="grid-area:f"] b{font-size:clamp(15px,4.6vw,22px);white-space:nowrap;letter-spacing:-.035em}
 }
+
+/* Solutions (mobile accordion): hide the short description under each title */
+.sx-acc .sx-tt small{display:none}

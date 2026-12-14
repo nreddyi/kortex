@@ -2233,3 +2233,12 @@ body:not(.fs-home) .cta-sec .ab-cta .t-k{color:#fcd435}
 
 /* Make the hidden attribute work on buttons (Services page enquiry buttons) */
 .bn-btn[hidden]{display:none!important}
+
+/* Partners page: more space between the hub section and the bottom CTA tile */
+.bento-home .hub-sec ~ .bn-sec.cta-sec{padding-top:50px!important}
+@media (max-width:760px){.bento-home .hub-sec ~ .bn-sec.cta-sec{padding-top:56px!important}}
+
+/* Mobile (all pages): tighter left/right padding inside content boxes */
+@media (max-width:640px){
+  .tile,.gc-copy,.gc-form,.sx-body,.nl-box{padding-left:18px!important;padding-right:18px!important}
+}

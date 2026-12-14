@@ -53,7 +53,7 @@
       e.preventDefault();
       const f = new FormData(form);
       const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')}\nEnquiry: ${f.get('type')}\n\n${f.get('message') || ''}`;
-      location.href = `mailto:${form.dataset.mail || 'support.ind@kortexdata.in'}?subject=${encodeURIComponent('Kortex enquiry: ' + f.get('type'))}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:${form.dataset.mail || 'info@kortexdata.in'}?subject=${encodeURIComponent('Kortex enquiry: ' + f.get('type'))}&body=${encodeURIComponent(body)}`;
       document.getElementById('formNote').textContent = 'Opening your email app with your message…';
     });
   }
@@ -219,7 +219,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     if(bad){note.textContent='Please fill in all required fields.';bad.focus();return;}
     const f=new FormData(g);
     const body=`Business email: ${f.get('email')}\nName: ${f.get('first')} ${f.get('last')}\nJob title: ${f.get('title')}\nCompany: ${f.get('company')}\nCountry: ${f.get('country')}\nRequest a call: ${f.get('call')?'Yes':'No'}\n\n${f.get('comments')||''}`;
-    location.href=`mailto:${g.dataset.mail||'support.ind@kortexdata.in'}?subject=${encodeURIComponent('GCC Connect assessment: '+f.get('company'))}&body=${encodeURIComponent(body)}`;
+    location.href=`mailto:${g.dataset.mail||'info@kortexdata.in'}?subject=${encodeURIComponent('GCC Connect assessment: '+f.get('company'))}&body=${encodeURIComponent(body)}`;
     note.textContent='Opening your email app with your details…';
   });
   g.querySelectorAll('.gc-f [required]').forEach(el=>el.addEventListener('input',()=>el.closest('.gc-f').classList.remove('err')));
@@ -264,7 +264,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
       if(bad){note.textContent='Please fill in all fields correctly.';bad.focus();return;}
       const v=k=>f[k].value.trim();
       const body=`Joint Venture enquiry\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\n\n${v('message')}`;
-      location.href=`mailto:Info@kortexdat.in?subject=${encodeURIComponent('Joint Venture enquiry')}&body=${encodeURIComponent(body)}`;
+      location.href=`mailto:info@kortexdata.in?subject=${encodeURIComponent('Joint Venture enquiry')}&body=${encodeURIComponent(body)}`;
       note.textContent='Opening your email app with your enquiry…';
     });
   }
@@ -281,14 +281,14 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     const fld=(id,lbl,attrs,full)=>`<div class="fld${full?' full':''}"><label for="${id}">${lbl} *</label>${attrs}</div>`;
     d.innerHTML=`<form class="jv-box" novalidate>
       <button type="button" class="jv-x" aria-label="Close">&times;</button>
-      <h2 id="paTitle">Become a Partner</h2>
+      <h2 id="paTitle">Partner Application</h2>
       <div class="ct-fields jv-fields">
         ${fld('pa-name','Full Name','<input id="pa-name" name="name" required autocomplete="name">')}
         ${fld('pa-company','Company Name','<input id="pa-company" name="company" required autocomplete="organization">')}
         ${fld('pa-email','Email Address','<input id="pa-email" name="email" type="email" required autocomplete="email">')}
         ${fld('pa-phone','Phone Number','<input id="pa-phone" name="phone" type="tel" required autocomplete="tel">')}
-        ${fld('pa-type','Partner','<select id="pa-type" name="partner" required><option value="">Select partner type</option>'+cats.map(c=>`<option>${c.replace(/&/g,'&amp;')}</option>`).join('')+'</select>',1)}
-        ${fld('pa-msg','Message','<textarea id="pa-msg" name="message" required placeholder="Type Message"></textarea>',1)}
+        ${fld('pa-type','Select Partner Type','<select id="pa-type" name="partner" required><option value="">Select partner type</option>'+cats.map(c=>`<option>${c.replace(/&/g,'&amp;')}</option>`).join('')+'</select>',1)}
+        <div class="fld full"><label for="pa-msg">Message</label><textarea id="pa-msg" name="message" placeholder="Type Message"></textarea></div>
       </div>
       <button type="submit" class="bn-btn jv-send">Submit <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       <p class="jv-note" role="status"></p>
@@ -302,16 +302,16 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     f.addEventListener('submit',e=>{
       e.preventDefault();
       let bad=null;
-      f.querySelectorAll('input,select,textarea').forEach(el=>{
+      f.querySelectorAll('[required]').forEach(el=>{
         let ok=el.value.trim()!=='';
         if(ok&&el.type==='email')ok=/^\S+@\S+\.\S+$/.test(el.value.trim());
         if(ok&&el.type==='tel')ok=el.value.replace(/\D/g,'').length>=10;
         el.classList.toggle('err',!ok); if(!ok&&!bad)bad=el;
       });
-      if(bad){note.textContent='Please fill in all fields correctly.';bad.focus();return;}
+      if(bad){note.textContent='Please fill in all required fields correctly.';bad.focus();return;}
       const v=k=>f[k].value.trim();
       const body=`Partner application\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nPartner: ${v('partner')}\n\n${v('message')}`;
-      location.href=`mailto:info@kortex.com?subject=${encodeURIComponent('Partner application: '+v('partner'))}&body=${encodeURIComponent(body)}`;
+      location.href=`mailto:info@kortexdata.in?subject=${encodeURIComponent('Partner application: '+v('partner'))}&body=${encodeURIComponent(body)}`;
       note.textContent='Opening your email app with your application…';
     });
   }
@@ -359,7 +359,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
       if(bad){note.textContent='Please fill in all fields correctly.';bad.focus();return;}
       const v=k=>f[k].value.trim();
       const body=`Data-centre project enquiry\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\n\n${v('message')}`;
-      location.href=`mailto:info@kortex.com?subject=${encodeURIComponent('Project enquiry: '+v('company'))}&body=${encodeURIComponent(body)}`;
+      location.href=`mailto:info@kortexdata.in?subject=${encodeURIComponent('Project enquiry: '+v('company'))}&body=${encodeURIComponent(body)}`;
       note.textContent='Opening your email app with your enquiry…';
     });
   }

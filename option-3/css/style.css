@@ -2226,3 +2226,7 @@ body:not(.fs-home) .cta-sec .ab-cta .t-k{color:#fcd435}
 .mnav-phones svg.flag{width:24px;height:16px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(11,20,48,.15)}
 .mnav-phones svg.flag,.mnav-phones svg.flag *{stroke:none;stroke-width:0}
 .mnav-phones svg.flag circle{stroke:#000080;stroke-width:.7}
+
+/* GCC page: "Includes" chips sit below the bullet points */
+.gc-copy .sx-cols{grid-template-columns:1fr;gap:22px}
+.gc-copy .sx-cols .sl-ticks li{white-space:normal}

@@ -2379,3 +2379,9 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 
 /* Footer social: filled brand icons (LinkedIn, X) */
 .f-social svg.ic-fill{fill:currentColor;stroke:none;width:17px;height:17px}
+
+/* Home + Solutions: no numbers before the solution titles */
+.hs-card-n,.sx-tab .sx-n,.sx-acc .sx-n{display:none!important}
+.hs-card-top{grid-template-columns:1fr auto}
+.sx-tab{grid-template-columns:1fr 32px}
+@media (max-width:760px){.sx-acc{grid-template-columns:1fr 34px}}

@@ -2301,3 +2301,16 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
   .b1 .t-stat b{font-size:34px}
   .b1 .t-stat b small{font-size:13px}
 }
+
+/* Sticky breadcrumb bar under the header (inner pages) */
+.crumb-bar{position:absolute;left:0;right:0;top:100%;background:#0b1430;overflow:hidden;max-height:0;opacity:0;transition:max-height .25s ease,opacity .2s ease;box-shadow:0 8px 20px -12px rgba(11,20,48,.5)}
+.crumb-bar.on{max-height:60px;opacity:1}
+.crumb-bar .crumbs{justify-content:center;align-items:center;margin:0;height:44px;font-size:14px}
+.crumb-bar .crumbs a,.crumb-bar .crumbs span{color:rgba(255,255,255,.7)}
+.crumb-bar .crumbs [aria-current]{color:#fff;font-weight:600}
+.crumb-bar .crumbs .crumb-back{color:#fff;font-weight:600}
+.crumb-bar .crumbs a:hover{color:#fcd435}
+@media (max-width:640px){.crumb-bar .crumbs{height:40px;font-size:13.5px}}
+.site-header .crumb-bar .wrap{display:block;height:auto;max-width:var(--wrap);margin:0 auto;gap:0}
+.crumb-bar.on{max-height:44px}
+@media (max-width:640px){.crumb-bar.on{max-height:40px}}

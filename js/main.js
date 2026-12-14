@@ -390,19 +390,37 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
   }
 }
 
-// Inner pages: "Back" link in front of the breadcrumb (previous page, or Home if there is none)
+// Inner pages: "Back" link in front of the breadcrumb (previous page, or Home if there is none),
+// plus a copy of the breadcrumb that sticks under the header once the banner scrolls away
 {
   const crumbs=document.querySelector('.ab-crumbs');
   if(crumbs && !document.body.classList.contains('fs-home')){
+    const goBack=e=>{
+      let same=false; try{same=document.referrer && new URL(document.referrer).origin===location.origin && document.referrer!==location.href;}catch(_){}
+      if(same && history.length>1){e.preventDefault();history.back();}
+    };
     const a=document.createElement('a');
     a.href='index.html'; a.className='crumb-back'; a.setAttribute('aria-label','Back to previous page');
     a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Back';
-    a.addEventListener('click',e=>{
-      let same=false; try{same=document.referrer && new URL(document.referrer).origin===location.origin && document.referrer!==location.href;}catch(_){}
-      if(same && history.length>1){e.preventDefault();history.back();}
-    });
     const sep=document.createElement('span'); sep.className='crumb-sep'; sep.setAttribute('aria-hidden','true'); sep.textContent='|';
     crumbs.prepend(a,sep);
+    a.addEventListener('click',goBack);
+
+    const header=document.querySelector('.site-header');
+    if(header){
+      const bar=document.createElement('div'); bar.className='crumb-bar'; bar.setAttribute('aria-hidden','true');
+      const w=document.createElement('div'); w.className='wrap';
+      const copy=crumbs.cloneNode(true); copy.className='crumbs crumb-bar-in'; copy.removeAttribute('aria-label');
+      copy.querySelectorAll('a').forEach(x=>x.tabIndex=-1);
+      copy.querySelector('.crumb-back')?.addEventListener('click',goBack);
+      w.appendChild(copy); bar.appendChild(w); header.appendChild(bar);
+      const tick=()=>{
+        const hb=header.getBoundingClientRect().bottom - (bar.classList.contains('on')?bar.offsetHeight:0);
+        const on=crumbs.getBoundingClientRect().bottom < hb;
+        if(on!==bar.classList.contains('on')){bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',String(!on));copy.querySelectorAll('a').forEach(x=>x.tabIndex=on?0:-1);}
+      };
+      window.addEventListener('scroll',tick,{passive:true}); window.addEventListener('resize',tick); tick();
+    }
   }
 }
 

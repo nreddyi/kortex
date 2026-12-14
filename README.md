@@ -7,7 +7,6 @@ Static website for Kortex Data Park, India's first DC-Ready Infrastructure Park 
 - Option 1 (single page): `index.html`
 - Option 2 (single page): `index-2.html`
 
-`option-3/solutions-2.html` and `option-3/services-2.html` are alternative layouts, not linked from the menu.
 
 ## Structure
 ```

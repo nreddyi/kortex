@@ -2290,3 +2290,14 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 
 /* Partners page (mobile only): hide the partner-category hub */
 @media (max-width:760px){body:has(#paths) .hub{display:none}}
+
+/* Home (mobile): 200 MW / 30 Acres side by side at equal widths, like the About page */
+@media (max-width:640px){
+  .b1{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"photo photo" "mw kv" "model model"}
+  .b1 .t-stat{min-height:96px;padding:16px 14px!important}
+  .b1 .t-stat .st-row{gap:10px}
+  .b1 .t-stat .st-ic{width:36px;height:36px;border-radius:10px;flex:none}
+  .b1 .t-stat .st-ic svg{width:18px;height:18px}
+  .b1 .t-stat b{font-size:34px}
+  .b1 .t-stat b small{font-size:13px}
+}

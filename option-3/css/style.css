@@ -2214,3 +2214,6 @@ body:has(#paths) .hub-sec{padding-bottom:36px;margin-bottom:0}
 
 /* Solutions (mobile accordion): hide the short description under each title */
 .sx-acc .sx-tt small{display:none}
+
+/* Bottom CTA tile (all pages except home): small label above the heading in brand yellow */
+body:not(.fs-home) .cta-sec .ab-cta .t-k{color:#fcd435}

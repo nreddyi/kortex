@@ -2205,3 +2205,9 @@ body:has(#paths) .hub-sec{padding-bottom:36px;margin-bottom:0}
   .ab1 .t-stat b{font-size:34px}
   .ab1 .t-stat b small{font-size:13px}
 }
+
+/* About (mobile): fact titles (01. Deployment Speed etc.) on one line */
+@media (max-width:640px){
+  .ab2 .t-fact[style*="grid-area:f"]{gap:12px;padding-left:16px;padding-right:16px}
+  .ab2 .t-fact[style*="grid-area:f"] b{font-size:clamp(15px,4.6vw,22px);white-space:nowrap;letter-spacing:-.035em}
+}

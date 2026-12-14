@@ -2474,3 +2474,17 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 .mnav-phones .mnav-mail svg{width:18px;height:18px;flex:none;fill:none;stroke:#3d4fa3;stroke-width:1.8}
 .ct-info .tile:not(.t-ink) .ci-list svg.flag{box-shadow:0 0 0 1px rgba(11,20,48,.15)}
 .ct-info .tile:first-child .ci-list{gap:18px}
+
+/* GCC form: custom country dropdown, matching the partner form list */
+.gc-f .cs{position:static}
+.gc-f .cs-btn{border:0;background:none;padding:2px 0;min-height:26px;font-size:16px;color:var(--ink)}
+.gc-f .cs-btn.ph{color:transparent}
+.gc-sel.cs-open::after,.gc-f.gc-sel:has(.cs.open)::after{transform:rotate(180deg);margin-top:-8px}
+.gc-f .cs-list{left:0;right:0;top:calc(100% + 6px)}
+.gc-f:has(.cs.open){z-index:6}
+.cs-list{scrollbar-width:thin;scrollbar-color:#c7ccd8 transparent}
+.cs-list::-webkit-scrollbar{width:6px}.cs-list::-webkit-scrollbar-thumb{background:#c7ccd8;border-radius:6px}
+.cs-list li:hover{background:transparent}
+.cs-list li.act{background:#f1f3f8}
+.cs-list li[aria-selected="true"]{background:#eef1fa}
+.gc-f .cs-btn,.gc-f .cs.open .cs-btn{background:none!important;padding-right:28px}

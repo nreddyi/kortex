@@ -478,9 +478,10 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     const hi=i=>{act=i;items().forEach((li,j)=>li.classList.toggle('act',j===i));const li=items()[i];if(li){btn.setAttribute('aria-activedescendant',li.id);li.scrollIntoView({block:'nearest'});}};
     const open=()=>{wrap.classList.add('open');btn.setAttribute('aria-expanded','true');hi(Math.max(0,opts.findIndex(o=>o.value===sel.value)));};
     const close=()=>{wrap.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.removeAttribute('aria-activedescendant');};
-    const pick=i=>{const li=items()[i];if(!li)return;sel.value=li.dataset.v;sel.classList.remove('err');sel.dispatchEvent(new Event('change',{bubbles:true}));paint();close();btn.focus();};
+    const pick=i=>{const li=items()[i];if(!li)return;sel.value=li.dataset.v;sel.classList.remove('err');sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));paint();close();btn.focus();};
     btn.addEventListener('click',()=>wrap.classList.contains('open')?close():open());
     list.addEventListener('click',e=>{const li=e.target.closest('li');if(li)pick(items().indexOf(li));});
+    list.addEventListener('mousemove',e=>{const li=e.target.closest('li');if(li){const i=items().indexOf(li);if(i!==act){act=i;items().forEach((x,j)=>x.classList.toggle('act',j===i));}}});
     btn.addEventListener('keydown',e=>{
       const n=items().length, isOpen=wrap.classList.contains('open');
       if(e.key==='ArrowDown'){e.preventDefault();isOpen?hi(Math.min(n-1,act+1)):open();}
@@ -495,5 +496,9 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     const dlg=sel.closest('dialog'); if(dlg) new MutationObserver(()=>{if(!dlg.open)close();paint();}).observe(dlg,{attributes:true,attributeFilter:['open']});
     paint();
   };
-  document.querySelectorAll('.jv-box select').forEach(enhance);
+  document.querySelectorAll('.jv-box select, .gc-f select').forEach(enhance);
+  // GCC form: the whole grey field opens the list, not just the text
+  document.querySelectorAll('.gc-f.gc-sel').forEach(f=>f.addEventListener('click',e=>{
+    const btn=f.querySelector('.cs-btn'); if(!btn||e.target.closest('.cs'))return; e.preventDefault(); e.stopPropagation(); btn.click(); btn.focus();
+  }));
 }

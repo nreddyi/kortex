@@ -2287,3 +2287,6 @@ body:not(.fs-home) .cta-sec .ab-cta .t-k{color:#fcd435}
 /* Popup forms: scroll inside the popup when it is taller than the screen (mobile) */
 .jv-modal{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
 html:has(dialog.jv-modal[open]){overflow:hidden}
+
+/* Partners page (mobile only): hide the partner-category hub */
+@media (max-width:760px){body:has(#paths) .hub{display:none}}

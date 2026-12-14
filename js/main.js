@@ -389,3 +389,30 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     if(panels.includes(start)) set(start,true);
   }
 }
+
+// Inner pages: "Back" link in front of the breadcrumb (previous page, or Home if there is none)
+{
+  const crumbs=document.querySelector('.ab-crumbs');
+  if(crumbs && !document.body.classList.contains('fs-home')){
+    const a=document.createElement('a');
+    a.href='index.html'; a.className='crumb-back'; a.setAttribute('aria-label','Back to previous page');
+    a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Back';
+    a.addEventListener('click',e=>{
+      let same=false; try{same=document.referrer && new URL(document.referrer).origin===location.origin && document.referrer!==location.href;}catch(_){}
+      if(same && history.length>1){e.preventDefault();history.back();}
+    });
+    const sep=document.createElement('span'); sep.className='crumb-sep'; sep.setAttribute('aria-hidden','true'); sep.textContent='|';
+    crumbs.prepend(a,sep);
+  }
+}
+
+// All pages: back-to-top button
+{
+  const b=document.createElement('button');
+  b.type='button'; b.className='to-top'; b.setAttribute('aria-label','Back to top');
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(b);
+  const tick=()=>b.classList.toggle('show',window.scrollY>600);
+  window.addEventListener('scroll',tick,{passive:true}); tick();
+  b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+}

@@ -2217,3 +2217,12 @@ body:has(#paths) .hub-sec{padding-bottom:36px;margin-bottom:0}
 
 /* Bottom CTA tile (all pages except home): small label above the heading in brand yellow */
 body:not(.fs-home) .cta-sec .ab-cta .t-k{color:#fcd435}
+
+/* Mobile menu: smaller, lighter, tighter items; phone numbers (as in desktop top bar) instead of Contact button */
+.mnav>a:not(.btn),.mnav .mnav-soon{font-size:19px;font-weight:500;padding:11px 0;letter-spacing:-.01em}
+.mnav>a:not(.btn) span{font-size:12px}
+.mnav-phones{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.mnav-phones a{display:inline-flex;align-items:center;gap:10px;font-size:15.5px;font-weight:500;color:var(--ink);text-decoration:none}
+.mnav-phones svg.flag{width:24px;height:16px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(11,20,48,.15)}
+.mnav-phones svg.flag,.mnav-phones svg.flag *{stroke:none;stroke-width:0}
+.mnav-phones svg.flag circle{stroke:#000080;stroke-width:.7}

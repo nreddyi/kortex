@@ -299,6 +299,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     const f=d.querySelector('form'), note=d.querySelector('.jv-note');
     const open=e=>{e.preventDefault();note.textContent='';f.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));d.showModal();setTimeout(()=>f.name.focus(),50);};
     links.forEach(a=>{a.addEventListener('click',open);if(a.tagName!=='A')a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open(e);});});
+    if(location.hash==='#become-partner') setTimeout(()=>open({preventDefault(){}}),300);
     d.querySelector('.jv-x').addEventListener('click',()=>d.close());
     d.addEventListener('click',e=>{if(e.target===d)d.close();});
     f.addEventListener('submit',e=>{

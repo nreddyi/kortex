@@ -2436,3 +2436,18 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
   .tm-bio-links .tm-bio-in{font-size:0;gap:0;width:34px;height:34px;padding:0;justify-content:center;border-radius:50%}
   .tm-bio-links .tm-bio-in svg{width:15px;height:15px}
 }
+
+/* Custom dropdown (popup forms) */
+.cs{position:relative}
+.cs-native{position:absolute!important;inset:0;opacity:0;pointer-events:none;width:100%;height:100%}
+.cs-btn{display:flex;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #d6d9e0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230e1525' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") right 2px center/12px no-repeat;padding:6px 26px 6px 0;font:inherit;font-size:15.5px;line-height:1.4;color:var(--ink);cursor:pointer;border-radius:0;transition:border-color .2s}
+.cs-btn.ph{color:#5b6478}
+.cs-btn:focus-visible,.cs.open .cs-btn{outline:none;border-bottom-color:var(--blue,#3d4fa3)}
+.cs.open .cs-btn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230e1525' stroke-width='1.6'%3E%3Cpath d='M1 7l5-5 5 5'/%3E%3C/svg%3E")}
+.cs:has(select.err) .cs-btn{border-bottom-color:#d93636}
+.cs-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;list-style:none;margin:0;padding:6px;background:#fff;border:1px solid #e3e6ec;border-radius:14px;box-shadow:0 18px 40px -14px rgba(11,20,48,.35);max-height:248px;overflow-y:auto;overscroll-behavior:contain;display:none}
+.cs.open .cs-list{display:block;animation:csIn .16s ease}
+@keyframes csIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.cs-list li{padding:10px 12px;border-radius:9px;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.35}
+.cs-list li.act,.cs-list li:hover{background:#f1f3f8}
+.cs-list li[aria-selected="true"]{font-weight:600;color:#2c3c8c;background:#eef1fa}

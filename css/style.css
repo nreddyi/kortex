@@ -2242,3 +2242,8 @@ body:not(.fs-home) .cta-sec .ab-cta .t-k{color:#fcd435}
 @media (max-width:640px){
   .tile,.gc-copy,.gc-form,.sx-body,.nl-box{padding-left:18px!important;padding-right:18px!important}
 }
+
+/* Popup intro line under the heading (Joint Venture form) */
+.jv-box h2:has(+ .jv-lead){margin-bottom:10px}
+.jv-lead{font-size:15px;line-height:1.55;color:#5b6478;margin:0 0 24px;max-width:520px}
+.jv-box h2{padding-right:48px}

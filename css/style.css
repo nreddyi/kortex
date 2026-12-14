@@ -2469,3 +2469,6 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
   .ct-quick .ct-calls svg.flag{width:18px;height:12px}
 }
 @media (max-width:374px){.ct-quick .ct-calls .bn-btn{font-size:11.5px;padding:0 5px;gap:4px}.ct-quick .ct-calls svg.flag{width:15px;height:10px}}
+/* Mobile menu: full-width email button under the phone numbers */
+.mnav-phones .mnav-mail{grid-column:1/-1;font-size:14.5px}
+.mnav-phones .mnav-mail svg{width:18px;height:18px;flex:none;fill:none;stroke:#3d4fa3;stroke-width:1.8}

@@ -2247,3 +2247,14 @@ body:not(.fs-home) .cta-sec .ab-cta .t-k{color:#fcd435}
 .jv-box h2:has(+ .jv-lead){margin-bottom:10px}
 .jv-lead{font-size:15px;line-height:1.55;color:#5b6478;margin:0 0 24px;max-width:520px}
 .jv-box h2{padding-right:48px}
+
+/* Forms (all pages + popups): shorter fields */
+.fld{gap:4px}
+.fld input,.fld select{padding:6px 0;line-height:1.4;font-size:15.5px}
+.fld textarea,.jv-box .fld textarea{padding:6px 0;line-height:1.5;min-height:84px;font-size:15.5px}
+.ct-fields{row-gap:16px}
+.gc-f{padding:10px 18px 6px;margin-bottom:14px}
+.gc-f>span{margin-bottom:2px}
+.gc-f input,.gc-f select{padding:2px 0;min-height:24px;line-height:1.4}
+.gc-f textarea{min-height:48px}
+@media (max-width:760px){.gc-f{padding:9px 14px 5px}}

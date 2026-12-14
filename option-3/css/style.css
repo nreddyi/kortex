@@ -2172,3 +2172,36 @@ body:has(#paths) .hub-sec{padding-bottom:36px;margin-bottom:0}
   .wrap:has(> .b2) > .bn-head{order:2}
   .wrap:has(> .b2) .b2 > .hm-acc{order:3}
 }
+
+/* About: 30 Acres / 200 MW boxes — equal widths filling the column, side by side on all screens */
+.ab1 .ab-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;align-self:start}
+.ab1 .ab-stats .t-stat{flex:none;width:100%;min-width:0;padding:14px 18px 14px 14px}
+@media (max-width:640px){
+  .ab1 .ab-stats{gap:10px}
+  .ab1 .ab-stats .t-stat{padding:12px}
+  .ab1 .t-stat .st-row{gap:10px}
+  .ab1 .t-stat .st-ic{width:32px;height:32px;flex:none}
+  .ab1 .t-stat .st-ic svg{width:16px;height:16px}
+  .ab1 .t-stat b{font-size:26px}
+  .ab1 .t-stat b small{font-size:12px}
+}
+
+/* About: Overview column content spans the full column width (matches the stat boxes) */
+.ab1 .t-text h2,.ab1 .t-text p{max-width:none;width:100%}
+
+/* About: larger stat boxes (matches home-page style) */
+.ab1 .ab-stats .t-stat{min-height:150px;padding:28px 32px;justify-content:center}
+.ab1 .t-stat .st-row{gap:18px}
+.ab1 .t-stat .st-ic{width:56px;height:56px;border-radius:14px;flex:none}
+.ab1 .t-stat .st-ic svg{width:26px;height:26px}
+.ab1 .t-stat b{font-size:64px}
+.ab1 .t-stat b small{font-size:22px}
+@media (max-width:1024px){.ab1 .ab-stats .t-stat{min-height:130px}}
+@media (max-width:640px){
+  .ab1 .ab-stats .t-stat{min-height:96px;padding:16px 14px}
+  .ab1 .t-stat .st-row{gap:10px}
+  .ab1 .t-stat .st-ic{width:36px;height:36px;border-radius:10px}
+  .ab1 .t-stat .st-ic svg{width:18px;height:18px}
+  .ab1 .t-stat b{font-size:34px}
+  .ab1 .t-stat b small{font-size:13px}
+}

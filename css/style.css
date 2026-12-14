@@ -2413,3 +2413,26 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
   .fs-copy .fs-lead ul{gap:2px 22px;margin-top:0}
   .fs-copy .fs-lead li{padding-top:1px;padding-bottom:1px}
 }
+
+/* Team: click a card to slide the member's profile up from the bottom */
+.tm-card{position:relative;overflow:hidden;cursor:pointer}
+.tm-card:focus-visible{outline:2px solid #3d4fa3;outline-offset:3px}
+.tm-bio{position:absolute;left:0;right:0;bottom:0;min-height:58%;max-height:100%;overflow:auto;background:#0b1430;color:#c9d1e6;border-radius:22px 22px 0 0;padding:26px 22px 22px;transform:translateY(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:6px;cursor:default}
+.tm-card.open .tm-bio{transform:none}
+.tm-bio h3{font-size:19px;font-weight:600;color:#fff;margin:0;padding-right:34px}
+.tm-bio-role{font-size:13.5px;color:#fcd435;font-weight:500}
+.tm-bio p{font-size:14.5px;line-height:1.6;margin:8px 0 6px;color:#c9d1e6}
+.tm-bio-in{display:inline-flex;align-items:center;gap:8px;margin-top:auto;align-self:flex-start;font-size:13.5px;font-weight:500;color:#fff;padding:8px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;transition:.2s}
+.tm-bio-in:hover{background:#fcd435;color:#0b1430;border-color:#fcd435}
+.tm-bio-in svg{width:14px;height:14px;fill:currentColor;stroke:none}
+.tm-bio-x{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.tm-bio-x:hover{background:#fcd435;color:#0b1430}
+@media (max-width:860px){.tm-bio{padding:20px 14px 14px;min-height:70%}.tm-bio h3{font-size:16px}.tm-bio p{font-size:13px;margin:6px 0 4px}.tm-bio-in{padding:6px 11px;font-size:12.5px}.tm-bio-x{top:10px;right:10px;width:26px;height:26px;font-size:17px}}
+@media (prefers-reduced-motion:reduce){.tm-bio{transition:none}}
+.tm-bio-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tm-bio-links .tm-bio-in{margin-top:0}
+@media (max-width:860px){
+  .tm-bio-links{gap:6px;flex-wrap:nowrap}
+  .tm-bio-links .tm-bio-in{font-size:0;gap:0;width:34px;height:34px;padding:0;justify-content:center;border-radius:50%}
+  .tm-bio-links .tm-bio-in svg{width:15px;height:15px}
+}

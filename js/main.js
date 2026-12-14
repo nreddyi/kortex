@@ -435,3 +435,24 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
   window.addEventListener('scroll',tick,{passive:true}); tick();
   b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 }
+
+// Team page: click a member card to slide their profile up from the bottom
+{
+  const cards=[...document.querySelectorAll('.tm-card')];
+  if(cards.length){
+    const set=(c,on)=>{c.classList.toggle('open',on);c.setAttribute('aria-expanded',String(on));const b=c.querySelector('.tm-bio');if(b)b.setAttribute('aria-hidden',String(!on));};
+    cards.forEach(c=>{
+      if(!c.querySelector('.tm-bio'))return;
+      c.tabIndex=0; c.setAttribute('role','button'); c.setAttribute('aria-expanded','false');
+      const name=c.querySelector('.tm-info h3'); if(name)c.setAttribute('aria-label',name.textContent.trim()+' — show profile');
+      c.addEventListener('click',e=>{
+        if(e.target.closest('.tm-bio-in'))return;
+        if(e.target.closest('.tm-bio-x')){e.stopPropagation();set(c,false);return;}
+        if(e.target.closest('.tm-bio'))return;
+        const on=!c.classList.contains('open'); cards.forEach(x=>x!==c&&set(x,false)); set(c,on);
+      });
+      c.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();c.click();}});
+    });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')cards.forEach(c=>set(c,false));});
+  }
+}

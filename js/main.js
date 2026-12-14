@@ -1,74 +1,389 @@
 {
-  // Sticky header shadow + back-to-top button
-  const header = document.getElementById('header');
-  const toTop = document.getElementById('toTop');
-  const onScroll = () => {
-    header.classList.toggle('scrolled', scrollY > 10);
-    toTop.classList.toggle('show', scrollY > 600);
-  };
+  // Header shadow on scroll
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header && header.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Mobile menu
-  const mm = document.getElementById('mobileMenu');
-  document.getElementById('menuOpen').addEventListener('click', () => mm.classList.add('open'));
-  document.getElementById('menuClose').addEventListener('click', () => mm.classList.remove('open'));
-  mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
+  // Mobile navigation
+  const mnav = document.getElementById('mnav');
+  document.getElementById('menuBtn')?.addEventListener('click', () => mnav.classList.add('open'));
+  document.getElementById('mnavClose')?.addEventListener('click', () => mnav.classList.remove('open'));
+  mnav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mnav.classList.remove('open')));
 
-  // Active nav link while scrolling
-  const links = [...document.querySelectorAll('.nav > .nav-link, .nav-item > .nav-link')];
-  const sections = ['about', 'solutions', 'why', 'ecosystem', 'contact'].map(id => document.getElementById(id));
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(e => {
+  // Reveal on scroll (also triggers bar charts inside revealed blocks)
+  const rvObs = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    rvObs.unobserve(e.target);
+  }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+
+  // Solutions page: side navigation scroll-spy
+  const sideLinks = [...document.querySelectorAll('.side-nav>a[href^="#"]')];
+  if (sideLinks.length) {
+    const spy = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) return;
-      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  sections.forEach(s => s && spy.observe(s));
+      sideLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    sideLinks.forEach(l => { const t = document.querySelector(l.getAttribute('href')); t && spy.observe(t); });
+  }
 
-  // Deployment model tabs
-  document.querySelectorAll('.vtab').forEach(tab => tab.addEventListener('click', () => {
-    document.querySelectorAll('.vtab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.vpanel').forEach(p => p.classList.remove('active'));
-    tab.classList.add('active');
-    document.getElementById(tab.dataset.tab).classList.add('active');
+  // Partners page: audience filter
+  const filterBtns = document.querySelectorAll('.filter button');
+  filterBtns.forEach(btn => btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.toggle('on', b === btn));
+    const f = btn.dataset.f;
+    document.querySelectorAll('.path[data-group]').forEach(p => p.classList.toggle('hide', f !== 'all' && p.dataset.group !== f));
   }));
 
-  // Count-up numbers in the stats bar
-  const counters = document.querySelectorAll('[data-count]');
-  const countObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target, end = +el.dataset.count, start = performance.now();
-      const tick = now => {
-        const p = Math.min((now - start) / 1400, 1);
-        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      countObs.unobserve(el);
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => {
+    const item = q.parentElement, open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
+    if (!open) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
+  }));
+
+  // Contact form: preselect enquiry type from ?type=..., then open email app on submit
+  const form = document.getElementById('contactForm');
+  if (form) {
+    const type = new URLSearchParams(location.search).get('type');
+    if (type) { const r = form.querySelector(`input[name="type"][value="${CSS.escape(type)}"]`); if (r) r.checked = true; }
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')}\nEnquiry: ${f.get('type')}\n\n${f.get('message') || ''}`;
+      location.href = `mailto:${form.dataset.mail || 'info@kortexdata.in'}?subject=${encodeURIComponent('Kortex enquiry: ' + f.get('type'))}&body=${encodeURIComponent(body)}`;
+      document.getElementById('formNote').textContent = 'Opening your email app with your message…';
     });
-  }, { threshold: .6 });
-  counters.forEach(c => countObs.observe(c));
-
-  // Reveal on scroll
-  const revealObs = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
-  }), { threshold: .12 });
-  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-  // Contact form -> opens the visitor's email app (no server needed)
-  document.getElementById('contactForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')}\nService: ${f.get('service')}\n\n${f.get('message') || ''}`;
-    location.href = `mailto:support.ind@kortexdata.in?subject=${encodeURIComponent('Enquiry: ' + f.get('service'))}&body=${encodeURIComponent(body)}`;
-    document.getElementById('formNote').textContent = 'Opening your email app to send the message…';
-  });
+  }
 
   // Newsletter (front-end only)
-  document.getElementById('subForm').addEventListener('submit', e => {
+  document.querySelectorAll('.f-news form').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault();
-    e.target.innerHTML = '<p style="margin:0;color:#fcd435;font-weight:600">Thanks — you\'re subscribed!</p>';
+    f.outerHTML = '<p style="color:#fcd435;margin:0">Thanks — you\'re subscribed.</p>';
+  }));
+
+  // Footer year
+  document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+}
+
+// Home (Torus layout): slider arrows, tabs, newsletter
+{
+  const sl = document.getElementById('thSlider');
+  if (sl) {
+    const prev = document.getElementById('thPrev'), next = document.getElementById('thNext');
+    const step = () => sl.querySelector('.th-card').offsetWidth + 20;
+    prev.addEventListener('click', () => sl.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => sl.scrollBy({ left: step(), behavior: 'smooth' }));
+    const upd = () => { prev.disabled = sl.scrollLeft < 5; next.disabled = sl.scrollLeft + sl.clientWidth >= sl.scrollWidth - 5; };
+    sl.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
+  document.querySelectorAll('.th-tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.th-tabs button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.th-panel').forEach(p => p.classList.toggle('on', p.id === b.dataset.t));
+  }));
+  document.querySelectorAll('.th-sub').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault(); f.outerHTML = '<p style="color:#fff;font-weight:500;margin:0">Thanks — you\'re subscribed!</p>';
+  }));
+}
+
+// Services page: side nav scroll-spy
+{
+  const links=[...document.querySelectorAll('.sv-nav>a')];
+  if(links.length){
+    const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+    links.forEach(l=>{const t=document.querySelector(l.getAttribute('href'));t&&spy.observe(t)});
+  }
+}
+
+// Partners page: path filter
+{
+  const bs=document.querySelectorAll('.pt-filter button');
+  bs.forEach(b=>b.addEventListener('click',()=>{
+    bs.forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.pt-path').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&p.dataset.group!==b.dataset.f));
+  }));
+}
+
+// Home hero slider: autoplay, dots, arrows, swipe, keyboard, pause on hover
+{
+  const box=document.getElementById('hs');
+  if(box){
+    const slides=[...box.querySelectorAll('.hs-slide')], dots=[...box.querySelectorAll('.hs-dots button')];
+    const DUR=6000; box.style.setProperty('--hs-dur',DUR+'ms');
+    let i=0, t=null, left=DUR, started=0;
+    const go=n=>{
+      i=(n+slides.length)%slides.length;
+      slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i)});
+      dots.forEach((d,k)=>{d.classList.remove('on');void d.offsetWidth;d.classList.toggle('on',k===i);d.setAttribute('aria-selected',k===i)});
+      schedule(DUR);
+    };
+    const schedule=ms=>{clearTimeout(t);left=ms;started=Date.now();if(!box.classList.contains('paused'))t=setTimeout(()=>go(i+1),ms)};
+    dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
+    box.querySelector('.hs-prev').addEventListener('click',()=>go(i-1));
+    box.querySelector('.hs-next').addEventListener('click',()=>go(i+1));
+    box.addEventListener('mouseenter',()=>{box.classList.add('paused');clearTimeout(t);left-=Date.now()-started});
+    box.addEventListener('mouseleave',()=>{box.classList.remove('paused');schedule(Math.max(left,800))});
+    box.tabIndex=0;
+    box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+    let x0=null;
+    box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+    box.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x0=null});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(t);else schedule(DUR)});
+    go(0);
+  }
+}
+
+// Home full-width slider
+{
+  const fs=document.getElementById('fs');
+  if(fs){
+    const track=fs.querySelector('.fs-track'), slides=[...fs.querySelectorAll('.fs-slide')], tabs=[...fs.querySelectorAll('.fs-tabs button')];
+    const DUR=6500; fs.style.setProperty('--fs-dur',DUR+'ms');
+    let i=0,t=null,left=DUR,st=0;
+    const sched=ms=>{clearTimeout(t);left=ms;st=Date.now();if(!fs.classList.contains('paused'))t=setTimeout(()=>go(i+1),ms)};
+    const go=n=>{
+      i=(n+slides.length)%slides.length;
+      track.style.transform=`translateX(-${i*100}%)`;
+      slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i);s.querySelectorAll('a').forEach(a=>a.tabIndex=k===i?0:-1)});
+      tabs.forEach((b,k)=>{b.classList.remove('on');void b.offsetWidth;b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+      sched(DUR);
+    };
+    tabs.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
+    fs.querySelector('.fs-prev').addEventListener('click',()=>go(i-1));
+    fs.querySelector('.fs-next').addEventListener('click',()=>go(i+1));
+    fs.addEventListener('mouseenter',()=>{fs.classList.add('paused');clearTimeout(t);left-=Date.now()-st});
+    fs.addEventListener('mouseleave',()=>{fs.classList.remove('paused');sched(Math.max(left,800))});
+    document.addEventListener('keydown',e=>{if(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const r=fs.getBoundingClientRect();if(r.bottom<0)return;if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+    let x0=null;
+    fs.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+    fs.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x0=null});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(t);else sched(DUR)});
+    go(0);
+  }
+}
+
+// Solutions option 2: tabbed explorer
+{
+  const tabs=[...document.querySelectorAll('.sx-tab')];
+  if(tabs.length){
+    const show=id=>{tabs.forEach(t=>{const on=t.dataset.t===id;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});document.querySelectorAll('.sx-panel').forEach(p=>p.classList.toggle('on',p.id===id))};
+    tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.t);if(innerWidth<1024)t.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}));
+    document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.go)));
+    const h=location.hash.replace('#','');if(h&&document.getElementById('sx-'+h)){show('sx-'+h);setTimeout(()=>document.getElementById('sx').scrollIntoView({block:'start'}),60)}
+  }
+}
+
+// Services option 2: accordion + overview cards
+{
+  const items=[...document.querySelectorAll('.s2-item')];
+  if(items.length){
+    const open=(el,scroll)=>{items.forEach(x=>{const on=x===el;x.classList.toggle('open',on);x.querySelector('.s2-q').setAttribute('aria-expanded',on)});if(scroll)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),500)};
+    items.forEach(x=>x.querySelector('.s2-q').addEventListener('click',()=>{x.classList.contains('open')?(x.classList.remove('open'),x.querySelector('.s2-q').setAttribute('aria-expanded',false)):open(x)}));
+    document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(document.getElementById(a.dataset.open),true)}));
+    const h=location.hash.replace('#','');const tgt=h&&(document.getElementById('s2-'+h)||document.getElementById(h));if(tgt&&tgt.classList.contains('s2-item'))open(tgt,true);
+  }
+}
+
+// Home: Our solutions slider arrows
+{
+  const sl=document.getElementById('hsol');
+  if(sl){
+    const prev=document.querySelector('.hsol-prev'), next=document.querySelector('.hsol-next');
+    const step=()=>{const c=sl.querySelector('.tile');return c?c.offsetWidth+14:300};
+    prev.addEventListener('click',()=>sl.scrollBy({left:-step(),behavior:'smooth'}));
+    next.addEventListener('click',()=>sl.scrollBy({left:step(),behavior:'smooth'}));
+    const upd=()=>{prev.disabled=sl.scrollLeft<5;next.disabled=sl.scrollLeft+sl.clientWidth>=sl.scrollWidth-5};
+    sl.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  }
+}
+
+// Home newsletter
+document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const inp=f.querySelector('input[type=email]');
+  if(!inp.value||!inp.checkValidity()){f.classList.add('err');inp.focus();return}
+  f.classList.remove('err');
+  f.innerHTML='<p class="nl-msg">Thanks — you\'re subscribed! Look out for Kortex updates in your inbox.</p>';
+}));
+
+// GCC Connect form: check required fields, then open email app with the details
+(function(){
+  const g=document.getElementById('gccForm'); if(!g) return;
+  g.addEventListener('submit',e=>{
+    e.preventDefault();
+    let bad=null;
+    g.querySelectorAll('[required]').forEach(el=>{const ok=el.type==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()):!!el.value.trim();el.closest('.gc-f').classList.toggle('err',!ok);if(!ok&&!bad)bad=el;});
+    const note=document.getElementById('gccNote');
+    if(bad){note.textContent='Please fill in all required fields.';bad.focus();return;}
+    const f=new FormData(g);
+    const body=`Business email: ${f.get('email')}\nName: ${f.get('first')} ${f.get('last')}\nJob title: ${f.get('title')}\nCompany: ${f.get('company')}\nCountry: ${f.get('country')}\nRequest a call: ${f.get('call')?'Yes':'No'}\n\n${f.get('comments')||''}`;
+    location.href=`mailto:${g.dataset.mail||'info@kortexdata.in'}?subject=${encodeURIComponent('GCC Connect assessment: '+f.get('company'))}&body=${encodeURIComponent(body)}`;
+    note.textContent='Opening your email app with your details…';
   });
+  g.querySelectorAll('.gc-f [required]').forEach(el=>el.addEventListener('input',()=>el.closest('.gc-f').classList.remove('err')));
+})();
+
+// Top bar "Joint Venture": enquiry popup
+{
+  const links=document.querySelectorAll('[data-jv-call]');
+  if(links.length){
+    const d=document.createElement('dialog');
+    d.className='jv-modal';
+    d.setAttribute('aria-labelledby','jvTitle');
+    const fld=(id,lbl,attrs,full)=>`<div class="fld${full?' full':''}"><label for="${id}">${lbl} *</label>${attrs}</div>`;
+    d.innerHTML=`<form class="jv-box" novalidate>
+      <button type="button" class="jv-x" aria-label="Close">&times;</button>
+      <h2 id="jvTitle">Good Time to Call</h2>
+      <div class="ct-fields jv-fields">
+        ${fld('jv-name','Full Name','<input id="jv-name" name="name" required autocomplete="name">')}
+        ${fld('jv-company','Company Name','<input id="jv-company" name="company" required autocomplete="organization">')}
+        ${fld('jv-email','Email Address','<input id="jv-email" name="email" type="email" required autocomplete="email">')}
+        ${fld('jv-phone','Phone Number','<input id="jv-phone" name="phone" type="tel" required autocomplete="tel">')}
+        ${fld('jv-msg','Message','<textarea id="jv-msg" name="message" required placeholder="Type Message"></textarea>',1)}
+      </div>
+      <button type="submit" class="bn-btn jv-send">Submit <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      <p class="jv-note" role="status"></p>
+    </form>`;
+    document.body.appendChild(d);
+    const f=d.querySelector('form'), note=d.querySelector('.jv-note');
+    const open=e=>{e.preventDefault();note.textContent='';f.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));d.showModal();setTimeout(()=>f.name.focus(),50);};
+    links.forEach(a=>a.addEventListener('click',open));
+    d.querySelector('.jv-x').addEventListener('click',()=>d.close());
+    d.addEventListener('click',e=>{if(e.target===d)d.close();});
+    f.addEventListener('submit',e=>{
+      e.preventDefault();
+      let bad=null;
+      f.querySelectorAll('input,textarea').forEach(el=>{
+        let ok=el.value.trim()!=='';
+        if(ok&&el.type==='email')ok=/^\S+@\S+\.\S+$/.test(el.value.trim());
+        if(ok&&el.type==='tel')ok=el.value.replace(/\D/g,'').length>=10;
+        el.classList.toggle('err',!ok); if(!ok&&!bad)bad=el;
+      });
+      if(bad){note.textContent='Please fill in all fields correctly.';bad.focus();return;}
+      const v=k=>f[k].value.trim();
+      const body=`Joint Venture enquiry\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\n\n${v('message')}`;
+      location.href=`mailto:info@kortexdata.in?subject=${encodeURIComponent('Joint Venture enquiry')}&body=${encodeURIComponent(body)}`;
+      note.textContent='Opening your email app with your enquiry…';
+    });
+  }
+}
+
+// Partners page "Become a Partner": partner application popup
+{
+  const links=document.querySelectorAll('[data-partner-form]');
+  if(links.length){
+    const cats=['EPC & construction','Project services','Power & electrical','DC design & engineering','Cooling & mechanical','Connectivity & carriers','Networking & fibre','Monitoring','IT & servers','Security systems','Backup power','Fire & safety'];
+    const d=document.createElement('dialog');
+    d.className='jv-modal pa-modal';
+    d.setAttribute('aria-labelledby','paTitle');
+    const fld=(id,lbl,attrs,full)=>`<div class="fld${full?' full':''}"><label for="${id}">${lbl} *</label>${attrs}</div>`;
+    d.innerHTML=`<form class="jv-box" novalidate>
+      <button type="button" class="jv-x" aria-label="Close">&times;</button>
+      <h2 id="paTitle">Partner Application</h2>
+      <div class="ct-fields jv-fields">
+        ${fld('pa-name','Full Name','<input id="pa-name" name="name" required autocomplete="name">')}
+        ${fld('pa-company','Company Name','<input id="pa-company" name="company" required autocomplete="organization">')}
+        ${fld('pa-email','Email Address','<input id="pa-email" name="email" type="email" required autocomplete="email">')}
+        ${fld('pa-phone','Phone Number','<input id="pa-phone" name="phone" type="tel" required autocomplete="tel">')}
+        ${fld('pa-type','Select Partner Type','<select id="pa-type" name="partner" required><option value="">Select partner type</option>'+cats.map(c=>`<option>${c.replace(/&/g,'&amp;')}</option>`).join('')+'</select>',1)}
+        <div class="fld full"><label for="pa-msg">Message</label><textarea id="pa-msg" name="message" placeholder="Type Message"></textarea></div>
+      </div>
+      <button type="submit" class="bn-btn jv-send">Submit <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      <p class="jv-note" role="status"></p>
+    </form>`;
+    document.body.appendChild(d);
+    const f=d.querySelector('form'), note=d.querySelector('.jv-note');
+    const open=e=>{e.preventDefault();note.textContent='';f.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));d.showModal();setTimeout(()=>f.name.focus(),50);};
+    links.forEach(a=>{a.addEventListener('click',open);if(a.tagName!=='A')a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open(e);});});
+    d.querySelector('.jv-x').addEventListener('click',()=>d.close());
+    d.addEventListener('click',e=>{if(e.target===d)d.close();});
+    f.addEventListener('submit',e=>{
+      e.preventDefault();
+      let bad=null;
+      f.querySelectorAll('[required]').forEach(el=>{
+        let ok=el.value.trim()!=='';
+        if(ok&&el.type==='email')ok=/^\S+@\S+\.\S+$/.test(el.value.trim());
+        if(ok&&el.type==='tel')ok=el.value.replace(/\D/g,'').length>=10;
+        el.classList.toggle('err',!ok); if(!ok&&!bad)bad=el;
+      });
+      if(bad){note.textContent='Please fill in all required fields correctly.';bad.focus();return;}
+      const v=k=>f[k].value.trim();
+      const body=`Partner application\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nPartner: ${v('partner')}\n\n${v('message')}`;
+      location.href=`mailto:info@kortexdata.in?subject=${encodeURIComponent('Partner application: '+v('partner'))}&body=${encodeURIComponent(body)}`;
+      note.textContent='Opening your email app with your application…';
+    });
+  }
+}
+
+// Partners page "Discuss your project": project enquiry popup (image or button)
+{
+  const links=document.querySelectorAll('[data-project-form]');
+  if(links.length){
+    const d=document.createElement('dialog');
+    d.className='jv-modal pj-modal';
+    d.setAttribute('aria-labelledby','pjTitle');
+    const fld=(id,lbl,attrs,full)=>`<div class="fld${full?' full':''}"><label for="${id}">${lbl} *</label>${attrs}</div>`;
+    d.innerHTML=`<form class="jv-box" novalidate>
+      <button type="button" class="jv-x" aria-label="Close">&times;</button>
+      <h2 id="pjTitle">Discuss Your Project</h2>
+      <div class="ct-fields jv-fields">
+        ${fld('pj-name','Full Name','<input id="pj-name" name="name" required autocomplete="name">')}
+        ${fld('pj-company','Company Name','<input id="pj-company" name="company" required autocomplete="organization">')}
+        ${fld('pj-email','Email Address','<input id="pj-email" name="email" type="email" required autocomplete="email">')}
+        ${fld('pj-phone','Phone Number','<input id="pj-phone" name="phone" type="tel" required autocomplete="tel">')}
+        ${fld('pj-msg','Message','<textarea id="pj-msg" name="message" required placeholder="Tell us about your project"></textarea>',1)}
+      </div>
+      <button type="submit" class="bn-btn jv-send">Submit <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      <p class="jv-note" role="status"></p>
+    </form>`;
+    document.body.appendChild(d);
+    const f=d.querySelector('form'), note=d.querySelector('.jv-note');
+    const open=e=>{e.preventDefault();note.textContent='';f.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));d.showModal();setTimeout(()=>f.name.focus(),50);};
+    links.forEach(a=>{
+      a.addEventListener('click',open);
+      if(a.tagName!=='A')a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open(e);});
+    });
+    d.querySelector('.jv-x').addEventListener('click',()=>d.close());
+    d.addEventListener('click',e=>{if(e.target===d)d.close();});
+    f.addEventListener('submit',e=>{
+      e.preventDefault();
+      let bad=null;
+      f.querySelectorAll('input,textarea').forEach(el=>{
+        let ok=el.value.trim()!=='';
+        if(ok&&el.type==='email')ok=/^\S+@\S+\.\S+$/.test(el.value.trim());
+        if(ok&&el.type==='tel')ok=el.value.replace(/\D/g,'').length>=10;
+        el.classList.toggle('err',!ok); if(!ok&&!bad)bad=el;
+      });
+      if(bad){note.textContent='Please fill in all fields correctly.';bad.focus();return;}
+      const v=k=>f[k].value.trim();
+      const body=`Data-centre project enquiry\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\n\n${v('message')}`;
+      location.href=`mailto:info@kortexdata.in?subject=${encodeURIComponent('Project enquiry: '+v('company'))}&body=${encodeURIComponent(body)}`;
+      note.textContent='Opening your email app with your enquiry…';
+    });
+  }
+}
+
+// Solutions page (mobile): turn the tabbed explorer into a +/- accordion
+{
+  const panels=[...document.querySelectorAll('.sx-panels .sx-panel')];
+  if(panels.length){
+    const heads=panels.map(p=>{
+      const tab=document.querySelector(`.sx-tab[data-t="${p.id}"]`);
+      const b=document.createElement('button');
+      b.type='button'; b.className='sx-acc'; b.setAttribute('aria-controls',p.id); b.setAttribute('aria-expanded','false');
+      b.innerHTML=`<span class="sx-n">${tab?tab.querySelector('.sx-n').textContent:''}</span><span class="sx-tt"><b>${tab?tab.querySelector('.sx-tt b').innerHTML:p.querySelector('h2').innerHTML}</b>${tab&&tab.querySelector('.sx-tt small')?`<small>${tab.querySelector('.sx-tt small').innerHTML}</small>`:''}</span><i aria-hidden="true"></i>`;
+      p.parentNode.insertBefore(b,p);
+      return b;
+    });
+    const set=(p,open)=>{p.classList.toggle('acc-open',open);heads[panels.indexOf(p)].setAttribute('aria-expanded',open);heads[panels.indexOf(p)].classList.toggle('on',open)};
+    heads.forEach((b,i)=>b.addEventListener('click',()=>{
+      const p=panels[i], open=!p.classList.contains('acc-open');
+      panels.forEach(x=>set(x,false)); set(p,open);
+      if(open) setTimeout(()=>b.scrollIntoView({behavior:'smooth',block:'start'}),60);
+    }));
+    const h=location.hash.replace('#',''); const start=document.getElementById('sx-'+h)||panels[0];
+    if(panels.includes(start)) set(start,true);
+  }
 }

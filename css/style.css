@@ -2275,3 +2275,15 @@ body:not(.fs-home) .cta-sec .ab-cta .t-k{color:#fcd435}
 @media (max-width:640px){.to-top{right:16px;bottom:16px;width:44px;height:44px}}
 .to-top{background:#fcd435;color:#0b1430;box-shadow:0 10px 26px -10px rgba(11,20,48,.6),0 0 0 1px rgba(11,20,48,.08)}
 .to-top:hover{background:#ffe066}
+
+/* Contact "Prefer to Talk?": both phone numbers, with flags */
+.ct-calls{display:flex;flex-wrap:wrap;gap:12px}
+.ct-calls .bn-btn{gap:10px}
+.ct-calls svg.flag{width:22px;height:15px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(11,20,48,.15)}
+.ct-calls svg.flag,.ct-calls svg.flag *{stroke:none;stroke-width:0;fill-opacity:1}
+.ct-calls svg.flag circle{stroke:#000080;stroke-width:.7;fill:none}
+@media (max-width:640px){.ct-calls{flex-direction:column;align-items:flex-start}}
+
+/* Popup forms: scroll inside the popup when it is taller than the screen (mobile) */
+.jv-modal{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+html:has(dialog.jv-modal[open]){overflow:hidden}

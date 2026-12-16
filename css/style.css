@@ -2524,3 +2524,6 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 .bn-btn.bn-btn-li:hover{background:#004182;color:#fff}
 .bn-btn.bn-btn-li svg.ic-fill{width:17px;height:17px;fill:currentColor;stroke:none}
 @media (max-width:640px){.t-cta .bn-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.t-cta .bn-actions .bn-btn{justify-content:center;height:46px;padding:0 10px;font-size:13.5px}}
+
+/* Home: "Are You Planning…" 60% / "Ready When You Are" 40% */
+@media (min-width:1025px){.bento-home .b3{grid-template-columns:3fr 2fr;grid-template-areas:"p1 cta"}}

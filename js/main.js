@@ -336,6 +336,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
         ${fld('pj-company','Company Name','<input id="pj-company" name="company" required autocomplete="organization">')}
         ${fld('pj-email','Email Address','<input id="pj-email" name="email" type="email" required autocomplete="email">')}
         ${fld('pj-phone','Phone Number','<input id="pj-phone" name="phone" type="tel" required autocomplete="tel">')}
+        ${fld('pj-mw','MW Requirement','<select id="pj-mw" name="mw" required><option value="">Select MW requirement</option><option>10–20 MW</option><option>20–50 MW</option><option>50–100 MW</option><option>100+ MW</option></select>',1)}
         ${fld('pj-msg','Message','<textarea id="pj-msg" name="message" required placeholder="Tell us about your project"></textarea>',1)}
       </div>
       <button type="submit" class="bn-btn jv-send">Submit <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
@@ -353,7 +354,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     f.addEventListener('submit',e=>{
       e.preventDefault();
       let bad=null;
-      f.querySelectorAll('input,textarea').forEach(el=>{
+      f.querySelectorAll('input,textarea,select').forEach(el=>{
         let ok=el.value.trim()!=='';
         if(ok&&el.type==='email')ok=/^\S+@\S+\.\S+$/.test(el.value.trim());
         if(ok&&el.type==='tel')ok=el.value.replace(/\D/g,'').length>=10;
@@ -361,7 +362,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
       });
       if(bad){note.textContent='Please fill in all fields correctly.';bad.focus();return;}
       const v=k=>f[k].value.trim();
-      const body=`Data-centre project enquiry\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\n\n${v('message')}`;
+      const body=`Data-centre project enquiry\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nMW Requirement: ${v('mw')}\n\n${v('message')}`;
       location.href=`mailto:info@kortexdata.in?subject=${encodeURIComponent('Project enquiry: '+v('company'))}&body=${encodeURIComponent(body)}`;
       note.textContent='Opening your email app with your enquiry…';
     });

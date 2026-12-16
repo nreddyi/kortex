@@ -2661,3 +2661,17 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .tm-photo .tm-li{width:auto;height:30px;padding:0 12px 0 10px;gap:7px;border-radius:999px;display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:#fff;text-decoration:none}
 .tm-photo .tm-li svg{width:14px;height:14px}
 @media (max-width:860px){.tm-photo .tm-li{width:auto;height:28px;padding:0 10px 0 8px;font-size:12px}}
+
+/* Team v4: name on its own full-width line; designation + [LinkedIn][+] on the line below */
+.tm-info{display:block;padding:16px 8px 6px}
+.tm-info h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 6px}
+.tm-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tm-meta p{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-acts{display:flex;align-items:center;gap:6px;flex:none}
+.tm-acts .tm-li{position:static;width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(11,20,48,.45)}
+.tm-acts .tm-li svg{width:15px;height:15px}
+.tm-acts .tm-open{width:34px;height:34px}
+@media (max-width:860px){.tm-info h3{font-size:15px}.tm-acts .tm-li,.tm-acts .tm-open{width:30px;height:30px}.tm-acts .tm-li svg{width:13px;height:13px}.tm-info .tm-open svg{width:15px;height:15px}}
+@media (max-width:420px){.tm-info{padding:12px 4px 4px}.tm-info h3{font-size:14px;letter-spacing:-.01em}.tm-meta p{font-size:12px}.tm-acts{gap:4px}.tm-acts .tm-li,.tm-acts .tm-open{width:28px;height:28px}}
+.tm-card{container-type:inline-size}
+.tm-info h3,.tm-info h3[class]{font-size:min(19px,calc((100cqi - 16px) / 10.8))!important;text-overflow:clip}

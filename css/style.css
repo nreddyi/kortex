@@ -2517,3 +2517,10 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 @media (max-width:760px){.bento-home .b3{grid-template-rows:auto}.bento-home .b3 .t-cardp{min-height:260px}}
 /* Home CTA box: even, compact padding */
 @media (min-width:641px){.bento-home .b3 .t-cta{padding:34px 32px!important;justify-content:flex-start}.bento-home .b3 .t-cta h2{margin:0 0 24px}}
+
+/* Home CTA: LinkedIn button beside Contact Us */
+.t-cta .bn-actions{display:flex;flex-wrap:wrap;gap:10px;flex-direction:row}
+.bn-btn.bn-btn-li{background:#0a66c2;color:#fff;border:0;gap:9px}
+.bn-btn.bn-btn-li:hover{background:#004182;color:#fff}
+.bn-btn.bn-btn-li svg.ic-fill{width:17px;height:17px;fill:currentColor;stroke:none}
+@media (max-width:640px){.t-cta .bn-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.t-cta .bn-actions .bn-btn{justify-content:center;height:46px;padding:0 10px;font-size:13.5px}}

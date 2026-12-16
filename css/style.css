@@ -2550,3 +2550,13 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 .ct-side .ct-quick{flex:0 0 auto!important}
 .ct-side .ct-map{flex:1 1 auto!important}
 .ct-side{grid-template-rows:auto 1fr}
+
+/* Contact: two location maps (Hyderabad, then US) filling the column under Prefer To Talk */
+.ct-maps{display:grid;grid-template-rows:1fr 1fr;gap:14px;min-height:0}
+.ct-maps .ct-map{min-height:200px}
+.ct-maps .ct-map-tag{left:auto;right:14px;top:14px;padding:7px 12px;font-size:13px}
+.ct-maps .ct-map-tag svg.flag{width:20px;height:13px;color:inherit;border-radius:2px;box-shadow:0 0 0 1px rgba(11,20,48,.15)}
+@media (max-width:1024px){.ct-maps{grid-template-rows:none;grid-template-columns:1fr 1fr}.ct-maps .ct-map{min-height:260px}}
+@media (max-width:640px){.ct-maps{grid-template-columns:1fr}.ct-maps .ct-map{min-height:240px}}
+.ct-maps .ct-map-tag svg.flag *{stroke:none;stroke-width:0}
+.ct-maps .ct-map-tag svg.flag circle{stroke:#000080;stroke-width:.7;fill:none}

@@ -2623,3 +2623,8 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 @media (prefers-reduced-motion:reduce){.tm-detail{animation:none}}
 .tm-detail .tm-bio-links .tm-bio-in{font-size:14px!important;width:auto!important;height:auto!important;padding:9px 16px!important;border-radius:999px!important;gap:8px!important;flex-wrap:nowrap}
 .tm-detail .tm-bio-links{flex-wrap:wrap}
+
+/* Team: arrow on the right edge of the photo */
+.tm-open{left:auto;right:14px;margin-left:0}
+@media (max-width:860px){.tm-open{right:10px}}
+.tm-ph svg{opacity:.8}

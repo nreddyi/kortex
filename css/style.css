@@ -2576,3 +2576,50 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 .bn-sec:has(> .ct-grid){padding-bottom:40px!important;margin-bottom:0!important}
 body:has(.ct-grid) .site-footer,body:has(.ct-grid) footer{margin-top:0!important}
 body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
+
+/* ===== Team: LinkedIn beside designation; arrow opens profile beside the card ===== */
+.tm-card{cursor:default}
+.tm-card .tm-bio{display:none!important}
+.tm-photo{position:relative}
+.tm-ph{cursor:pointer}
+.tm-open{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:0;background:#fcd435;color:#0b1430;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(11,20,48,.55);transition:transform .25s,background .2s}
+.tm-open svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.tm-open:hover{transform:scale(1.08)}
+.tm-ph svg{opacity:.55}
+.tm-card.on .tm-open{background:#0b1430;color:#fff}
+.tm-card.on .tm-open svg{transform:rotate(180deg)}
+.tm-info{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tm-info>div{min-width:0}
+.tm-li{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#0a66c2;color:#fff;transition:background .2s,transform .2s}
+.tm-li svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.tm-li:hover{background:#004182;transform:translateY(-2px)}
+/* detail mode */
+.tm-grid.tm-detail-on .tm-card:not(.on){display:none}
+.tm-grid.tm-detail-on .tm-card.on{grid-column:1}
+.tm-detail{grid-column:2 / -1;background:#0b1430;color:#c9d1e6;border-radius:22px;padding:40px 44px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;animation:tmIn .35s cubic-bezier(.2,.8,.2,1)}
+.tm-detail[hidden]{display:none}
+@keyframes tmIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.tm-detail h3{font-size:clamp(26px,2.4vw,36px);font-weight:600;color:#fff;margin:0;outline:none;letter-spacing:-.02em}
+.tm-detail .tm-bio-role{font-size:16px;color:#fcd435;font-weight:500;margin-bottom:14px}
+.tm-detail p{font-size:16px;line-height:1.7;margin:0 0 12px;max-width:62ch;color:#c9d1e6}
+.tm-detail .tm-bio-links{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.tm-detail .tm-bio-in{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#fff;padding:10px 18px;border:1px solid rgba(255,255,255,.22);border-radius:999px;text-decoration:none;transition:.2s}
+.tm-detail .tm-bio-in:first-child{background:#0a66c2;border-color:#0a66c2}
+.tm-detail .tm-bio-in:hover{background:#fcd435;border-color:#fcd435;color:#0b1430}
+.tm-detail .tm-bio-in svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.tm-detail-x{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.tm-detail-x:hover{background:#fcd435;color:#0b1430}
+@media (max-width:860px){
+  .tm-detail{grid-column:2;padding:26px 22px}
+  .tm-detail p{font-size:14.5px}
+  .tm-open{width:46px;height:46px;margin:-23px 0 0 -23px}
+  .tm-li{width:32px;height:32px}
+}
+@media (max-width:600px){
+  .tm-grid.tm-detail-on{grid-template-columns:1fr}
+  .tm-grid.tm-detail-on .tm-card.on{max-width:300px;width:100%;justify-self:center}
+  .tm-detail{grid-column:1}
+}
+@media (prefers-reduced-motion:reduce){.tm-detail{animation:none}}
+.tm-detail .tm-bio-links .tm-bio-in{font-size:14px!important;width:auto!important;height:auto!important;padding:9px 16px!important;border-radius:999px!important;gap:8px!important;flex-wrap:nowrap}
+.tm-detail .tm-bio-links{flex-wrap:wrap}

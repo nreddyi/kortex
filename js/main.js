@@ -437,24 +437,35 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
   b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 }
 
-// Team page: click a member card to slide their profile up from the bottom
+// Team page: arrow in the photo opens the member's full profile beside their card (other cards hide)
 {
-  const cards=[...document.querySelectorAll('.tm-card')];
-  if(cards.length){
-    const set=(c,on)=>{c.classList.toggle('open',on);c.setAttribute('aria-expanded',String(on));const b=c.querySelector('.tm-bio');if(b)b.setAttribute('aria-hidden',String(!on));};
+  const grid=document.querySelector('.tm-grid'), panel=grid&&grid.querySelector('.tm-detail');
+  if(grid&&panel){
+    const cards=[...grid.querySelectorAll('.tm-card')];
+    let cur=null;
+    const close=()=>{
+      if(!cur)return; const btn=cur.querySelector('.tm-open');
+      grid.classList.remove('tm-detail-on'); cards.forEach(c=>c.classList.remove('on')); panel.hidden=true; panel.innerHTML='';
+      btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','View profile'); btn.focus(); cur=null;
+    };
+    const open=c=>{
+      const bio=c.querySelector('.tm-bio'); if(!bio)return;
+      if(cur)cards.forEach(x=>x.classList.remove('on'));
+      cur=c; c.classList.add('on'); grid.classList.add('tm-detail-on');
+      panel.innerHTML='<button type="button" class="tm-detail-x" aria-label="Close profile">&times;</button>'+bio.innerHTML;
+      panel.querySelectorAll('a[href]').forEach(a=>{a.target='_blank';a.rel='noopener';});
+      panel.hidden=false;
+      const btn=c.querySelector('.tm-open'); btn.setAttribute('aria-expanded','true'); btn.setAttribute('aria-label','Close profile');
+      panel.querySelector('.tm-detail-x').addEventListener('click',close);
+      const y=grid.getBoundingClientRect().top+scrollY-130; if(Math.abs(scrollY-y)>40) window.scrollTo({top:y,behavior:'smooth'});
+      panel.querySelector('h3')?.setAttribute('tabindex','-1'); panel.querySelector('h3')?.focus({preventScroll:true});
+    };
     cards.forEach(c=>{
-      if(!c.querySelector('.tm-bio'))return;
-      c.tabIndex=0; c.setAttribute('role','button'); c.setAttribute('aria-expanded','false');
-      const name=c.querySelector('.tm-info h3'); if(name)c.setAttribute('aria-label',name.textContent.trim()+' — show profile');
-      c.addEventListener('click',e=>{
-        if(e.target.closest('.tm-bio-in'))return;
-        if(e.target.closest('.tm-bio-x')){e.stopPropagation();set(c,false);return;}
-        if(e.target.closest('.tm-bio'))return;
-        const on=!c.classList.contains('open'); cards.forEach(x=>x!==c&&set(x,false)); set(c,on);
-      });
-      c.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();c.click();}});
+      const btn=c.querySelector('.tm-open'); if(!btn)return;
+      btn.addEventListener('click',e=>{e.stopPropagation(); cur===c?close():open(c);});
+      c.querySelector('.tm-ph,.tm-photo img')?.addEventListener('click',()=>btn.click());
     });
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')cards.forEach(c=>set(c,false));});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   }
 }
 

@@ -2639,3 +2639,9 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 /* Contact: more (equal) space above and below the form section — 72px desktop, 48px phone */
 .bn-sec:has(> .ct-grid){padding-top:20px!important;padding-bottom:60px!important}
 @media (max-width:640px){.bn-sec:has(> .ct-grid){padding-top:8px!important;padding-bottom:48px!important}}
+
+/* About CTA: yellow heading first, three buttons on the right */
+.ab-cta-3 h2{color:#fcd435!important}
+.ab-cta-3 .bn-actions{flex-wrap:nowrap;gap:10px}
+@media (max-width:1100px){.ab-cta-3{flex-direction:column;align-items:flex-start}.ab-cta-3 .bn-actions{flex-wrap:wrap}}
+@media (max-width:640px){.ab-cta-3 .bn-actions{display:grid;grid-template-columns:1fr;width:100%}.ab-cta-3 .bn-actions .bn-btn{justify-content:center}}

@@ -283,7 +283,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     d.innerHTML=`<form class="jv-box" novalidate>
       <button type="button" class="jv-x" aria-label="Close">&times;</button>
       <h2 id="paTitle">Partner Application</h2>
-      <p class="jv-lead">Tell us about your company and the services you offer. Our team will review your application and get back to you with next steps.</p>
+      <p class="jv-lead">Tell us about your company and the services you offer. Our team will get back to you.</p>
       <div class="ct-fields jv-fields">
         ${fld('pa-name','Full Name','<input id="pa-name" name="name" required autocomplete="name">')}
         ${fld('pa-company','Company Name','<input id="pa-company" name="company" required autocomplete="organization">')}

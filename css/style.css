@@ -2628,3 +2628,11 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .tm-open{left:auto;right:14px;margin-left:0}
 @media (max-width:860px){.tm-open{right:10px}}
 .tm-ph svg{opacity:.8}
+/* Team: arrow sits on the right edge of the photo box (half outside) */
+.tm-card{overflow:visible}
+.tm-photo{overflow:visible}
+.tm-photo>img,.tm-photo>.tm-ph{border-radius:inherit;overflow:hidden}
+.tm-open{right:0;transform:translateX(50%);z-index:2}
+.tm-open:hover{transform:translateX(50%) scale(1.08)}
+@media (max-width:860px){.tm-open{right:0}}
+@media (max-width:860px){.tm-open{transform:translateX(30%)}.tm-open:hover{transform:translateX(30%) scale(1.06)}}

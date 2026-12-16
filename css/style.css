@@ -2530,3 +2530,7 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 
 /* Home CTA: "Ready When You Are" in brand yellow */
 .bento-home .b3 .t-cta h2{color:#fcd435}
+
+/* Home CTA: slightly smaller "Ready When You Are" */
+.bento-home .b3 .t-cta h2{font-size:clamp(28px,2.5vw,40px)}
+@media (max-width:640px){.bento-home .b3 .t-cta h2{font-size:30px}}

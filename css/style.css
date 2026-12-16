@@ -2534,3 +2534,9 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 /* Home CTA: slightly smaller "Ready When You Are" */
 .bento-home .b3 .t-cta h2{font-size:clamp(28px,2.5vw,40px)}
 @media (max-width:640px){.bento-home .b3 .t-cta h2{font-size:30px}}
+
+/* Top bar: LinkedIn icon after the email */
+.strip .strip-info{align-items:center}
+.strip .strip-info a.strip-li{width:26px;height:26px;justify-content:center;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);margin-left:-8px}
+.strip .strip-info a.strip-li svg{width:13px;height:13px;color:#fff;fill:#fff;stroke:none}
+.strip .strip-info a.strip-li:hover{background:#0a66c2;border-color:#0a66c2}

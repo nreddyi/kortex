@@ -2560,3 +2560,19 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 @media (max-width:640px){.ct-maps{grid-template-columns:1fr}.ct-maps .ct-map{min-height:240px}}
 .ct-maps .ct-map-tag svg.flag *{stroke:none;stroke-width:0}
 .ct-maps .ct-map-tag svg.flag circle{stroke:#000080;stroke-width:.7;fill:none}
+
+/* Contact: Prefer To Talk, Hyderabad map and US map as three equal boxes */
+@media (min-width:1025px){
+  .ct-side{grid-template-rows:repeat(3,minmax(0,1fr))!important}
+  .ct-side .ct-maps{display:contents}
+  .ct-side .ct-quick{padding:26px 30px}
+  .ct-side .ct-quick .ct-talk{font-size:clamp(26px,2.2vw,34px)}
+  .ct-side .ct-quick .ct-talk-sub{margin-bottom:16px}
+  .ct-maps .ct-map{min-height:0}
+}
+@media (min-width:1025px){.ct-side .ct-quick{display:flex;flex-direction:column;justify-content:center}}
+
+/* Contact: equal, minimal space above and below the form section (40px each) */
+.bn-sec:has(> .ct-grid){padding-bottom:40px!important;margin-bottom:0!important}
+body:has(.ct-grid) .site-footer,body:has(.ct-grid) footer{margin-top:0!important}
+body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}

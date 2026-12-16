@@ -2508,3 +2508,10 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 .bento-home .b3 .t-cardp .t-over h3{font-size:clamp(28px,2.6vw,40px);max-width:16ch}
 @media (max-width:1024px){.bento-home .b3{grid-template-columns:1fr 1fr;grid-template-rows:minmax(400px,auto);grid-template-areas:"p1 p1" "cta cta"}}
 @media (max-width:760px){.bento-home .b3{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"p1" "cta"}.bento-home .b3 .t-cardp{min-height:380px}.bento-home .b3 .t-cardp .t-over h3{font-size:26px}}
+
+/* Home: shorter "Are You Planning…" + "Ready When You Are" row; CTA content starts at the top */
+.bento-home .b3{grid-template-rows:minmax(320px,auto)}
+.bento-home .b3 .t-cta{justify-content:flex-start;padding-top:30px}
+.bento-home .b3 .t-cta h2{margin-top:0}
+@media (max-width:1024px){.bento-home .b3{grid-template-rows:minmax(300px,auto)}}
+@media (max-width:760px){.bento-home .b3{grid-template-rows:auto}.bento-home .b3 .t-cardp{min-height:260px}}

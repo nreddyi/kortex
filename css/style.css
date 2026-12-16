@@ -2685,3 +2685,6 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 
 /* "Prefer To Talk?" heading in brand yellow */
 .ct-quick .ct-talk,.gc-talk .ct-talk{color:#fcd435}
+
+/* Partners CTA: smaller heading */
+.ab-cta-3 h2.pt-sm{font-size:clamp(24px,2.4vw,34px)!important}

@@ -2688,3 +2688,8 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 
 /* Partners CTA: smaller heading */
 .ab-cta-3 h2.pt-sm{font-size:clamp(24px,2.4vw,34px)!important}
+/* Partners CTA heading: one line (scales to the space available) */
+.ab-cta-3>div:first-child{flex:1 1 auto;container-type:inline-size}
+.ab-cta-3 h2.pt-sm{white-space:nowrap;font-size:min(34px,calc(100cqi / 23.5))!important}
+@media (max-width:640px){.ab-cta-3 h2.pt-sm{white-space:normal;font-size:24px!important}}
+@media (max-width:1100px){.ab-cta-3>div:first-child{width:100%;align-self:stretch}}

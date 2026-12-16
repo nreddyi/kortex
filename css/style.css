@@ -2675,3 +2675,10 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 @media (max-width:420px){.tm-info{padding:12px 4px 4px}.tm-info h3{font-size:14px;letter-spacing:-.01em}.tm-meta p{font-size:12px}.tm-acts{gap:4px}.tm-acts .tm-li,.tm-acts .tm-open{width:28px;height:28px}}
 .tm-card{container-type:inline-size}
 .tm-info h3,.tm-info h3[class]{font-size:min(19px,calc((100cqi - 16px) / 10.8))!important;text-overflow:clip}
+
+/* Contact "Prefer To Talk?": email + LinkedIn row under the numbers */
+.ct-quick .ct-more{margin-top:10px}
+.ct-quick .ct-more .ct-mail svg{width:17px;height:17px;flex:none;fill:none;stroke:#3d4fa3;stroke-width:1.8;display:block!important}
+.ct-quick .ct-more .bn-btn-li svg.ic-fill{display:block!important;width:16px;height:16px}
+@media (min-width:1025px){.ct-side .ct-quick{padding:22px 28px}.ct-side .ct-quick .ct-talk{font-size:clamp(24px,2vw,30px);margin-bottom:4px}.ct-side .ct-quick .ct-talk-sub{margin-bottom:12px}.ct-quick .ct-calls .bn-btn{height:44px}}
+@media (max-width:480px){.ct-quick .ct-more{grid-template-columns:1fr}.ct-quick .ct-more .bn-btn{font-size:14px}}

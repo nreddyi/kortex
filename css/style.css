@@ -2540,3 +2540,8 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 .strip .strip-info a.strip-li{width:26px;height:26px;justify-content:center;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);margin-left:-8px}
 .strip .strip-info a.strip-li svg{width:13px;height:13px;color:#fff;fill:#fff;stroke:none}
 .strip .strip-info a.strip-li:hover{background:#0a66c2;border-color:#0a66c2}
+/* Top bar LinkedIn: clear blue button */
+.strip .strip-info a.strip-li{width:auto;height:28px;padding:0 12px 0 10px;gap:7px;border-radius:999px;background:#0a66c2;border:0;color:#fff;font-weight:600;font-size:13px;margin-left:-6px}
+.strip .strip-info a.strip-li svg{width:14px;height:14px}
+.strip .strip-info a.strip-li:hover{background:#fff;color:#0a66c2}
+.strip .strip-info a.strip-li:hover svg{fill:#0a66c2;color:#0a66c2}

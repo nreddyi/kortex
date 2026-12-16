@@ -2682,3 +2682,6 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .ct-quick .ct-more .bn-btn-li svg.ic-fill{display:block!important;width:16px;height:16px}
 @media (min-width:1025px){.ct-side .ct-quick{padding:22px 28px}.ct-side .ct-quick .ct-talk{font-size:clamp(24px,2vw,30px);margin-bottom:4px}.ct-side .ct-quick .ct-talk-sub{margin-bottom:12px}.ct-quick .ct-calls .bn-btn{height:44px}}
 @media (max-width:480px){.ct-quick .ct-more{grid-template-columns:1fr}.ct-quick .ct-more .bn-btn{font-size:14px}}
+
+/* "Prefer To Talk?" heading in brand yellow */
+.ct-quick .ct-talk,.gc-talk .ct-talk{color:#fcd435}

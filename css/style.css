@@ -2527,3 +2527,6 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 
 /* Home: "Are You Planning…" 60% / "Ready When You Are" 40% */
 @media (min-width:1025px){.bento-home .b3{grid-template-columns:3fr 2fr;grid-template-areas:"p1 cta"}}
+
+/* Home CTA: "Ready When You Are" in brand yellow */
+.bento-home .b3 .t-cta h2{color:#fcd435}

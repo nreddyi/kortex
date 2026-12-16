@@ -2657,3 +2657,7 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .tm-info .tm-open:hover{transform:scale(1.08)!important}
 .tm-card.on .tm-info .tm-open svg{transform:rotate(45deg)}
 @media (max-width:860px){.tm-photo .tm-li,.tm-info .tm-open{width:32px;height:32px}.tm-photo .tm-li{right:9px;bottom:9px}}
+/* Team: LinkedIn pill (logo + text) on the photo */
+.tm-photo .tm-li{width:auto;height:30px;padding:0 12px 0 10px;gap:7px;border-radius:999px;display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:#fff;text-decoration:none}
+.tm-photo .tm-li svg{width:14px;height:14px}
+@media (max-width:860px){.tm-photo .tm-li{width:auto;height:28px;padding:0 10px 0 8px;font-size:12px}}

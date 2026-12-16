@@ -2645,3 +2645,6 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .ab-cta-3 .bn-actions{flex-wrap:nowrap;gap:10px}
 @media (max-width:1100px){.ab-cta-3{flex-direction:column;align-items:flex-start}.ab-cta-3 .bn-actions{flex-wrap:wrap}}
 @media (max-width:640px){.ab-cta-3 .bn-actions{display:grid;grid-template-columns:1fr;width:100%}.ab-cta-3 .bn-actions .bn-btn{justify-content:center}}
+.ab-cta-3 .bn-actions{flex:none}
+.ab-cta-3 .bn-actions .bn-btn{white-space:nowrap}
+.ab-cta-3>div:first-child{min-width:0}

@@ -2502,3 +2502,9 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 .gc-form{container-type:inline-size}
 .gc-form h2{font-size:min(32px,7cqi)!important;line-height:1.15}
 .gc-form h2 .nw{display:block;white-space:nowrap}
+
+/* Home: "Become A Kortex Partner" tile removed; "Are You Planning…" tile enlarged */
+.bento-home .b3{grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(440px,auto);grid-template-areas:"p1 p1 cta"}
+.bento-home .b3 .t-cardp .t-over h3{font-size:clamp(28px,2.6vw,40px);max-width:16ch}
+@media (max-width:1024px){.bento-home .b3{grid-template-columns:1fr 1fr;grid-template-rows:minmax(400px,auto);grid-template-areas:"p1 p1" "cta cta"}}
+@media (max-width:760px){.bento-home .b3{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"p1" "cta"}.bento-home .b3 .t-cardp{min-height:380px}.bento-home .b3 .t-cardp .t-over h3{font-size:26px}}

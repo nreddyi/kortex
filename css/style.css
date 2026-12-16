@@ -2545,3 +2545,8 @@ html:has(dialog.jv-modal[open]){overflow:hidden}
 .strip .strip-info a.strip-li svg{width:14px;height:14px}
 .strip .strip-info a.strip-li:hover{background:#fff;color:#0a66c2}
 .strip .strip-info a.strip-li:hover svg{fill:#0a66c2;color:#0a66c2}
+
+/* Contact: Prefer To Talk on top (fits content), map below fills the rest */
+.ct-side .ct-quick{flex:0 0 auto!important}
+.ct-side .ct-map{flex:1 1 auto!important}
+.ct-side{grid-template-rows:auto 1fr}

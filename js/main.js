@@ -464,6 +464,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
       const btn=c.querySelector('.tm-open'); if(!btn)return;
       btn.addEventListener('click',e=>{e.stopPropagation(); cur===c?close():open(c);});
       c.querySelector('.tm-ph,.tm-photo img')?.addEventListener('click',()=>btn.click());
+      c.querySelector('.tm-info h3')?.addEventListener('click',()=>btn.click());
     });
     document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   }

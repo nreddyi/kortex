@@ -2648,3 +2648,12 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .ab-cta-3 .bn-actions{flex:none}
 .ab-cta-3 .bn-actions .bn-btn{white-space:nowrap}
 .ab-cta-3>div:first-child{min-width:0}
+
+/* Team v3: LinkedIn at bottom-right of the photo; small yellow + in the info row opens the profile */
+.tm-photo .tm-li{position:absolute;right:12px;bottom:12px;z-index:2;width:36px;height:36px;border-radius:10px;box-shadow:0 8px 18px -8px rgba(11,20,48,.5)}
+.tm-photo .tm-li:hover{transform:translateY(-2px)}
+.tm-info .tm-open{position:static;left:auto;right:auto;top:auto;margin:0;transform:none!important;flex:none;width:36px;height:36px;box-shadow:0 6px 14px -8px rgba(11,20,48,.45)}
+.tm-info .tm-open svg{width:18px;height:18px;stroke-width:2.4}
+.tm-info .tm-open:hover{transform:scale(1.08)!important}
+.tm-card.on .tm-info .tm-open svg{transform:rotate(45deg)}
+@media (max-width:860px){.tm-photo .tm-li,.tm-info .tm-open{width:32px;height:32px}.tm-photo .tm-li{right:9px;bottom:9px}}

@@ -2636,3 +2636,6 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .tm-open:hover{transform:translateX(50%) scale(1.08)}
 @media (max-width:860px){.tm-open{right:0}}
 @media (max-width:860px){.tm-open{transform:translateX(30%)}.tm-open:hover{transform:translateX(30%) scale(1.06)}}
+/* Contact: more (equal) space above and below the form section — 72px desktop, 48px phone */
+.bn-sec:has(> .ct-grid){padding-top:20px!important;padding-bottom:60px!important}
+@media (max-width:640px){.bn-sec:has(> .ct-grid){padding-top:8px!important;padding-bottom:48px!important}}

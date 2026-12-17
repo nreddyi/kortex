@@ -521,7 +521,11 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
   const tabs=[...document.querySelectorAll('.nw-tabs a')];
   if(tabs.length){
     const secs=tabs.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    const tick=()=>{let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<200)cur=s;});tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id));};
+    const bar=document.querySelector('.nw-tabs-wrap'); let lock=0;
+    const set=id=>tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+    const tick=()=>{if(Date.now()<lock)return;const line=(bar?bar.getBoundingClientRect().bottom:200)+80;let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<line)cur=s;});
+      if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1];set(cur.id);};
+    tabs.forEach(a=>a.addEventListener('click',()=>{set(a.getAttribute('href').slice(1));lock=Date.now()+900;}));
     window.addEventListener('scroll',tick,{passive:true}); tick();
   }
 }

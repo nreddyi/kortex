@@ -532,3 +532,13 @@ document.querySelectorAll('[data-copy-link]').forEach(a=>a.addEventListener('cli
   const done=()=>{a.setAttribute('aria-label','Link copied');a.style.background='#fcd435';setTimeout(()=>{a.style.background='';a.setAttribute('aria-label','Copy link');},1500);};
   if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(done,done);else done();
 }));
+
+// Article pages: real LinkedIn / X share links for the current page
+document.querySelectorAll('.ar-share a').forEach(a=>{
+  const u=encodeURIComponent(location.href), t=encodeURIComponent(document.title);
+  const l=a.getAttribute('aria-label')||'';
+  if(l.includes('LinkedIn')) a.href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
+  else if(l.includes('X')) a.href='https://twitter.com/intent/tweet?url='+u+'&text='+t;
+  else return;
+  a.target='_blank'; a.rel='noopener';
+});

@@ -2947,3 +2947,9 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .ar-src a svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;vertical-align:-1px}
 .ar-src li span{display:block;font-size:13px;color:#7a8296;margin-top:2px}
 .ar-body .ar-src ol li{padding-left:4px}
+
+/* All pages: bottom CTA heading uses the same size as the Partners heading */
+.ab-cta h2,.ab-cta-3 h2{font-size:clamp(24px,1.95vw,29px)!important;line-height:1.15}
+@media (max-width:640px){.ab-cta h2,.ab-cta-3 h2{font-size:24px!important}}
+.bento-home .b3 .t-cta h2{font-size:clamp(24px,1.95vw,29px)!important}
+@media (max-width:640px){.bento-home .b3 .t-cta h2{font-size:24px!important}}

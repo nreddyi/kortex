@@ -2712,3 +2712,8 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
   .cta-call svg.flag{width:18px;height:12px}
 }
 @media (max-width:374px){.cta-call .ct-calls .bn-btn{font-size:11.5px;padding:0 5px;gap:4px}}
+
+/* Partners CTA: centre "Call Us" over the numbers */
+.cta-call{align-items:center}
+.cta-call .cta-call-h{text-align:center;align-self:center}
+@media (max-width:640px){.cta-call{align-items:center}}

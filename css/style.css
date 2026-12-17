@@ -2829,3 +2829,4 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .ar-calls svg.flag{width:22px;height:15px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(11,20,48,.15)}
 .ar-calls svg.flag *{stroke:none;stroke-width:0}
 .ar-calls svg.flag circle{stroke:#000080;stroke-width:.7;fill:none}
+.nw-tabs-wrap{transition:top .25s ease}

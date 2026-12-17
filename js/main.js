@@ -542,3 +542,17 @@ document.querySelectorAll('.ar-share a').forEach(a=>{
   else return;
   a.target='_blank'; a.rel='noopener';
 });
+
+// News page: keep the Articles / Press Releases / Blogs tabs visible below the header and the sticky breadcrumb bar
+{
+  const tw=document.querySelector('.nw-tabs-wrap'), hdr=document.querySelector('.site-header');
+  if(tw&&hdr){
+    const place=()=>{
+      const bar=hdr.querySelector('.crumb-bar');
+      const extra=bar&&bar.classList.contains('on')?bar.scrollHeight:0;
+      tw.style.top=(hdr.offsetHeight+extra)+'px';
+      document.querySelectorAll('.nw-sec').forEach(s=>s.style.scrollMarginTop=(hdr.offsetHeight+extra+tw.offsetHeight-40)+'px');
+    };
+    window.addEventListener('scroll',place,{passive:true}); window.addEventListener('resize',place); place();
+  }
+}

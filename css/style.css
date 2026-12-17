@@ -2935,3 +2935,15 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .nw-card:hover .cs-2{transform:rotate(9deg) translateX(6px)}
 .nw-card:hover .cs-3{transform:rotate(0) translateY(-4px)}
 .nw-img .cs-1{top:14%}.nw-img .cs-2{top:11%}
+
+/* Article pages: Sources list */
+.ar-src{margin-top:40px;padding:24px 26px;background:#f4f6fb;border-radius:16px}
+.ar-src h2{font-size:20px!important;margin:0 0 14px!important}
+.ar-src ol{margin:0;padding-left:20px;font-size:15px;line-height:1.5}
+.ar-src li{margin-bottom:10px;padding-left:4px}
+.ar-src li::before{display:none}
+.ar-src a{color:#2c3c8c;font-weight:600;text-decoration:none}
+.ar-src a:hover{text-decoration:underline}
+.ar-src a svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;vertical-align:-1px}
+.ar-src li span{display:block;font-size:13px;color:#7a8296;margin-top:2px}
+.ar-body .ar-src ol li{padding-left:4px}

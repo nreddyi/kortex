@@ -577,3 +577,14 @@ document.querySelectorAll('.ar-share a').forEach(a=>{
     document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
   }
 }
+
+// News page: India / Global sub-tabs inside DC News
+{
+  const bar=document.querySelector('.nw-sub');
+  if(bar){
+    const btns=[...bar.querySelectorAll('[role=tab]')];
+    const show=b=>{btns.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});};
+    btns.forEach((b,i)=>{b.addEventListener('click',()=>show(b));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=btns[(i+(e.key==='ArrowRight'?1:-1)+btns.length)%btns.length];show(n);n.focus();}});});
+    btns.forEach((x,i)=>x.tabIndex=i?-1:0);
+  }
+}

@@ -2693,3 +2693,22 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .ab-cta-3 h2.pt-sm{white-space:nowrap;font-size:min(34px,calc(100cqi / 23.5))!important}
 @media (max-width:640px){.ab-cta-3 h2.pt-sm{white-space:normal;font-size:24px!important}}
 @media (max-width:1100px){.ab-cta-3>div:first-child{width:100%;align-self:stretch}}
+
+/* Partners CTA: "Call Us" + India/US numbers instead of buttons; both headings share one size */
+.ab-cta-3:has(.cta-call){--cta-h:clamp(24px,1.95vw,29px)}
+.ab-cta-3:has(.cta-call) h2.pt-sm,.cta-call .cta-call-h{font-size:var(--cta-h)!important;color:#fcd435;line-height:1.15;margin:0 0 12px;white-space:nowrap}
+.cta-call{flex:none;display:flex;flex-direction:column;align-items:flex-start}
+.cta-call .ct-calls{display:grid;grid-template-columns:repeat(2,auto);gap:10px;margin:0}
+.cta-call .ct-calls .bn-btn{justify-content:center;gap:8px;white-space:nowrap;padding:0 18px}
+.cta-call svg.flag{width:20px;height:14px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(11,20,48,.15)}
+.cta-call svg.flag *{stroke:none;stroke-width:0}
+.cta-call svg.flag circle{stroke:#000080;stroke-width:.7;fill:none}
+@media (max-width:640px){
+  .ab-cta-3:has(.cta-call) h2.pt-sm{white-space:normal}
+  .ab-cta-3:has(.cta-call){--cta-h:24px}
+  .cta-call{width:100%}
+  .cta-call .ct-calls{grid-template-columns:1fr 1fr;width:100%;gap:6px}
+  .cta-call .ct-calls .bn-btn{height:46px;padding:0 8px;gap:6px;font-size:12.5px}
+  .cta-call svg.flag{width:18px;height:12px}
+}
+@media (max-width:374px){.cta-call .ct-calls .bn-btn{font-size:11.5px;padding:0 5px;gap:4px}}

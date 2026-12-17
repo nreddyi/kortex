@@ -525,3 +525,10 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     window.addEventListener('scroll',tick,{passive:true}); tick();
   }
 }
+
+// Article pages: "copy link" share button
+document.querySelectorAll('[data-copy-link]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const done=()=>{a.setAttribute('aria-label','Link copied');a.style.background='#fcd435';setTimeout(()=>{a.style.background='';a.setAttribute('aria-label','Copy link');},1500);};
+  if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(done,done);else done();
+}));

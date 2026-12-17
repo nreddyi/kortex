@@ -2822,3 +2822,10 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 }
 .ar-hero .wrap{display:flex;flex-direction:column;align-items:center}
 .ar-hero .ab-crumbs{order:1!important}.ar-hero .ar-tag{order:2!important;margin-top:16px}.ar-hero h1{order:3!important}.ar-hero .ar-meta{order:4!important}
+
+/* Article sidebar: Ready When You Are + India/US numbers */
+.ar-calls{display:flex;flex-direction:column;gap:8px}
+.ar-calls .bn-btn{justify-content:flex-start;gap:10px;height:46px;padding:0 18px;font-size:15px;white-space:nowrap}
+.ar-calls svg.flag{width:22px;height:15px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(11,20,48,.15)}
+.ar-calls svg.flag *{stroke:none;stroke-width:0}
+.ar-calls svg.flag circle{stroke:#000080;stroke-width:.7;fill:none}

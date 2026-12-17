@@ -556,3 +556,20 @@ document.querySelectorAll('.ar-share a').forEach(a=>{
     window.addEventListener('scroll',place,{passive:true}); window.addEventListener('resize',place); place();
   }
 }
+
+// Press photo-gallery page: lightbox
+{
+  const lb=document.querySelector('.pg-lb'), items=[...document.querySelectorAll('.pg-item')];
+  if(lb&&items.length){
+    const img=lb.querySelector('img'), cap=lb.querySelector('figcaption'); let i=0, last=null;
+    const show=k=>{i=(k+items.length)%items.length;const src=items[i].querySelector('img');img.src=src.src;img.alt=src.alt;cap.textContent=`Photo ${i+1} of ${items.length}`;};
+    const open=k=>{last=document.activeElement;show(k);lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.pg-x').focus();};
+    const close=()=>{lb.hidden=true;document.documentElement.style.overflow='';last&&last.focus();};
+    items.forEach((b,k)=>b.addEventListener('click',()=>open(k)));
+    lb.querySelector('.pg-x').addEventListener('click',close);
+    lb.querySelector('.pg-prev').addEventListener('click',()=>show(i-1));
+    lb.querySelector('.pg-next').addEventListener('click',()=>show(i+1));
+    lb.addEventListener('click',e=>{if(e.target===lb)close();});
+    document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+  }
+}

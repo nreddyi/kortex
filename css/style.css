@@ -2717,3 +2717,7 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .cta-call{align-items:center}
 .cta-call .cta-call-h{text-align:center;align-self:center}
 @media (max-width:640px){.cta-call{align-items:center}}
+
+/* Partners CTA: numbers only (no Call Us heading), vertically centred */
+.ab-cta-3:has(.cta-call){align-items:center}
+.cta-call{justify-content:center}

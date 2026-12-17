@@ -2892,3 +2892,20 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .pg-item:nth-child(11){grid-column:span 2}
 @media (max-width:1024px){.pg-item:nth-child(11){grid-column:span 1}}
 @media (max-width:640px){.pg-item:nth-child(6n+1){grid-column:span 2;grid-row:span 1}.pg-item:nth-child(11),.pg-item:nth-child(12){grid-column:span 1}}
+
+/* ===== Industry coverage: newspaper-clipping cards ===== */
+.nc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.nc{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 20px 20px;background:#fbf8f1;border:1px solid #e6dfcf;border-radius:6px;color:#1d1a14;text-decoration:none;box-shadow:0 1px 0 #e6dfcf,0 14px 30px -22px rgba(11,20,48,.45);transition:transform .25s,box-shadow .25s}
+.nc:nth-child(odd){transform:rotate(-.6deg)}.nc:nth-child(even){transform:rotate(.5deg)}
+.nc:hover{transform:rotate(0) translateY(-4px);box-shadow:0 1px 0 #e6dfcf,0 24px 40px -22px rgba(11,20,48,.5)}
+.nc::before{content:"";position:absolute;top:-9px;left:50%;width:64px;height:18px;margin-left:-32px;background:rgba(252,212,53,.75);transform:rotate(-2deg);border-radius:2px}
+.nc-mast{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:15px;letter-spacing:.02em;text-transform:uppercase;padding-bottom:8px;border-bottom:3px double #1d1a14}
+.nc-date{font-family:Georgia,serif;font-size:12px;color:#6d665a;font-style:italic}
+.nc h3{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.28;margin:2px 0 0;color:#14120d;font-weight:700}
+.nc p{margin:0;font-size:13.5px;line-height:1.55;color:#4a4539}
+.nc-read{margin-top:auto;padding-top:10px;border-top:1px solid #e6dfcf;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#2c3c8c}
+.nc-read svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nc-note{margin:28px 0 0;font-size:13px;color:#7a8296}
+@media (max-width:1100px){.nc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.nc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.nc-grid{grid-template-columns:1fr;gap:22px}.nc h3{font-size:18px}}

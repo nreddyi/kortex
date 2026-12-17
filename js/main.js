@@ -515,3 +515,13 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     const btn=f.querySelector('.cs-btn'); if(!btn||e.target.closest('.cs'))return; e.preventDefault(); e.stopPropagation(); btn.click(); btn.focus();
   }));
 }
+
+// News page: highlight the section tab that is in view
+{
+  const tabs=[...document.querySelectorAll('.nw-tabs a')];
+  if(tabs.length){
+    const secs=tabs.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const tick=()=>{let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<200)cur=s;});tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id));};
+    window.addEventListener('scroll',tick,{passive:true}); tick();
+  }
+}

@@ -2963,3 +2963,7 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .nw-grid[role=tabpanel]{animation:nwIn .3s ease}
 @keyframes nwIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (max-width:640px){.nw-sub{display:flex;width:100%}.nw-sub button{flex:1;padding:9px 10px}}
+
+/* Home banner slide 1: show the full aerial view (no zoom-in, framed on the buildings) */
+.fs-slide img.fs-aerial{transform:none!important;transition:none;object-position:center 55%}
+@media (max-width:760px){.fs-slide img.fs-aerial{object-position:64% 50%}}

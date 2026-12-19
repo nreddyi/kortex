@@ -2982,3 +2982,6 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .sv-modal .s2-txt>p{font-size:15.5px}
 .sv-modal .s2-txt .bn-btn[hidden]{display:none}
 @media (max-width:900px){.sv-modal .s2-in{grid-template-columns:1fr}}
+/* Services page: service tiles are not clickable */
+.t-svc.t-static{cursor:default}
+.t-svc.t-static:hover{transform:none}

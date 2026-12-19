@@ -2992,3 +2992,10 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
   .hsol-head .hsol-arrows{display:none}
 }
 @media (min-width:1025px){.hsol.hsol-slider .hs-card-top{min-height:76px;align-items:center}}
+/* Home Our Solutions: card titles on one line (desktop) */
+@media (min-width:1025px){
+  .hsol.hsol-slider .hs-card{container-type:inline-size}
+  .hsol.hsol-slider .hs-card-top{min-height:60px}
+  .hsol.hsol-slider .hs-card-top{padding-left:4px;padding-right:2px;gap:10px}
+  .hsol.hsol-slider .hs-card h3{white-space:nowrap;font-size:clamp(12.5px,calc((100cqi - 56px)/12.5),19px);letter-spacing:-.03em}
+}

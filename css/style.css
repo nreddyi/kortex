@@ -2985,3 +2985,10 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 /* Services page: service tiles are not clickable */
 .t-svc.t-static{cursor:default}
 .t-svc.t-static:hover{transform:none}
+/* Home Our Solutions: 4 cards in one row on desktop (no slider) */
+@media (min-width:1025px){
+  .hsol.hsol-slider{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
+  .hsol.hsol-slider > .hs-card{width:auto!important;min-width:0!important;flex:none!important}
+  .hsol-head .hsol-arrows{display:none}
+}
+@media (min-width:1025px){.hsol.hsol-slider .hs-card-top{min-height:76px;align-items:center}}

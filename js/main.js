@@ -588,3 +588,27 @@ document.querySelectorAll('.ar-share a').forEach(a=>{
     btns.forEach((x,i)=>x.tabIndex=i?-1:0);
   }
 }
+
+// Services page: tiles open the service details in a popup (desktop); mobile keeps the accordion
+{
+  const tiles=document.querySelectorAll('.b2 [data-svc]');
+  if(tiles.length){
+    const d=document.createElement('dialog');
+    d.className='jv-modal sv-modal';
+    d.innerHTML='<div class="jv-box"><button type="button" class="jv-x" aria-label="Close">&times;</button><div class="sv-body"></div></div>';
+    document.body.appendChild(d);
+    const body=d.querySelector('.sv-body');
+    const show=k=>{
+      const it=document.getElementById('s2-'+k); if(!it) return false;
+      const q=it.querySelector('.s2-q');
+      body.innerHTML='<div class="sv-head">'+q.querySelector('.sv-ic').outerHTML+'<h2>'+q.querySelector('.s2-t').textContent+'</h2>'+q.querySelector('.s2-f').outerHTML+'</div>';
+      body.appendChild(it.querySelector('.s2-in').cloneNode(true));
+      d.showModal(); return true;
+    };
+    tiles.forEach(t=>t.addEventListener('click',e=>{e.preventDefault();show(t.dataset.svc)}));
+    d.querySelector('.jv-x').addEventListener('click',()=>d.close());
+    d.addEventListener('click',e=>{if(e.target===d)d.close()});
+    const h=location.hash.replace('#','');
+    if(h&&matchMedia('(min-width:761px)').matches&&document.getElementById('s2-'+h)) setTimeout(()=>show(h),250);
+  }
+}

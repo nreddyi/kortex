@@ -3515,3 +3515,8 @@ section.nl .nl-form .bn-btn{padding-top:11px!important;padding-bottom:11px!impor
 .bento-home .hub-sec{background:#f3f5fb!important;background-image:none!important}
 .bento-home .hl-soft{background:#fff!important;background-image:none!important}
 section.nl{background:linear-gradient(180deg,#e9edf8,#e4e9f6)!important}
+
+/* Home: uniform 50px section padding */
+.bento-home .bn-sec,.bento-home .hub-sec,.bento-home .hl-band{padding-top:50px!important;padding-bottom:50px!important}
+.bento-home section.bn-sec.ab-sec.home-adv{padding-top:50px!important;padding-bottom:50px!important;margin:0!important}
+.bento-home .hub-sec,.bento-home .bn-sec,.bento-home .hl-band{margin-top:0!important;margin-bottom:0!important}

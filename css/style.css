@@ -3440,3 +3440,7 @@ section.nl .nl-box{background:none!important;border:0!important;border-radius:0!
 section.nl .nl-box::before,section.nl .nl-box::after{display:none}
 .bento-home.fs-home .footer,section.nl+footer,section.nl+.footer{margin-top:0!important}
 @media (max-width:760px){section.nl{padding:28px 0!important}}
+
+/* Home newsletter: smaller heading */
+section.nl .nl-copy h2{font-size:clamp(22px,2.2vw,30px)!important;line-height:1.15!important}
+@media (max-width:760px){section.nl .nl-copy h2{font-size:22px!important}}

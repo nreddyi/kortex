@@ -3061,3 +3061,8 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .s3-w{font:500 clamp(24px,2.3vw,34px)/1.1 Sora,sans-serif;letter-spacing:-.03em;color:var(--ink)}
 .s3-w em{font-style:normal;color:#c9a400;color:#e0b800}
 @media (max-width:760px){.s3{padding:26px 22px}.s3::after{font-size:120px;bottom:-24px}.s3-badge{width:44px;height:44px;font-size:20px}.s3-steps::before{left:21px}.s3-w{font-size:24px}}
+/* Kortex page: separate the advantages section with a tinted band */
+section.bn-sec:has(.ab2){background:linear-gradient(180deg,#eef1f8 0%,#f5f7fb 100%);padding-top:72px!important;padding-bottom:72px!important;margin-top:60px;border-top:1px solid #e4e8f2;border-bottom:1px solid #e4e8f2}
+@media (max-width:760px){section.bn-sec:has(.ab2){padding-top:44px!important;padding-bottom:44px!important;margin-top:40px}}
+section.bn-sec:has(.ab2){margin-bottom:60px}
+@media (max-width:760px){section.bn-sec:has(.ab2){margin-bottom:40px}}

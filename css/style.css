@@ -3369,3 +3369,5 @@ section.bn-sec:has(.ab2){margin-bottom:60px}
 .svl-i:hover{border-color:#3a8ef6;box-shadow:0 14px 30px rgba(11,20,48,.08);transform:translateY(-4px)}
 .svl-ic{margin-bottom:22px}
 @media (max-width:760px){.svl{gap:14px}.svl-i{padding:22px 20px}}
+.svl-ic svg{stroke:#1c2e7a}
+.svl-i:hover{border-color:#1c2e7a}

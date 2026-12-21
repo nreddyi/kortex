@@ -3041,3 +3041,23 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 .adv-list .adv-ic{width:30px;height:30px;border-radius:8px;background:rgba(252,212,53,.14);display:grid;place-items:center;flex:none}
 .adv-list svg{width:16px;height:16px;fill:none;stroke:#fcd435;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:760px){.adv-list{grid-template-columns:1fr}.adv-list li{font-size:15px}}
+/* Kortex page: creative 3S Framework card */
+.ab2{grid-template-areas:"h k"!important;grid-template-rows:auto!important}
+@media (max-width:1024px){.ab2{grid-template-areas:"h" "k"!important;grid-template-columns:1fr!important}}
+.s3{position:relative;overflow:hidden;background:#fff;border:1px solid #e6e8ef;border-radius:20px;padding:32px 34px;display:flex;flex-direction:column;
+  background-image:radial-gradient(circle at 100% 0,rgba(252,212,53,.22),transparent 45%),linear-gradient(rgba(11,20,48,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(11,20,48,.035) 1px,transparent 1px);
+  background-size:auto,22px 22px,22px 22px}
+.s3::after{content:"3S";position:absolute;right:-6px;bottom:-34px;font:700 170px/1 Sora,sans-serif;letter-spacing:-.06em;color:rgba(11,20,48,.045);pointer-events:none}
+.s3-tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4a55a2}
+.s3-head h3{margin:6px 0 0;font-size:clamp(24px,2.2vw,32px);font-weight:500;letter-spacing:-.03em;color:var(--ink)}
+.s3-head h3 b{font-weight:700;background:#fcd435;padding:0 8px;border-radius:8px;margin-right:2px}
+.s3-steps{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:18px;position:relative;flex:1;justify-content:space-between}
+.s3-steps::before{content:"";position:absolute;left:25px;top:30px;bottom:30px;border-left:2px dashed #d7dbe8}
+.s3-steps li{position:relative;display:flex;align-items:center;gap:18px;transition:transform .3s var(--ease)}
+.s3-steps li:hover{transform:translateX(6px)}
+.s3-badge{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;background:#0b1430;color:#fcd435;font:700 24px/1 Sora,sans-serif;box-shadow:0 0 0 6px #fff,0 0 0 7px #e3e6ef;position:relative;z-index:1;transition:.3s}
+.s3-steps li:hover .s3-badge{background:#fcd435;color:#0b1430}
+.s3-n{font-size:13px;font-weight:600;color:#9aa1b5;letter-spacing:.04em;min-width:22px}
+.s3-w{font:500 clamp(24px,2.3vw,34px)/1.1 Sora,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.s3-w em{font-style:normal;color:#c9a400;color:#e0b800}
+@media (max-width:760px){.s3{padding:26px 22px}.s3::after{font-size:120px;bottom:-24px}.s3-badge{width:44px;height:44px;font-size:20px}.s3-steps::before{left:21px}.s3-w{font-size:24px}}

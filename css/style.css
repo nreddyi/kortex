@@ -3002,3 +3002,6 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 /* India number only: single phone pill spans the full row */
 .ar-calls>a:only-child,.ct-calls>a:only-child,.mnav-phones>a:only-child{grid-column:1/-1;flex:1 1 100%}
 .ar-calls>a:only-child{flex:none}
+/* Home ecosystem section: tighter top/bottom spacing */
+.hub-sec{padding-top:56px!important;padding-bottom:56px!important}
+@media (max-width:760px){.hub-sec{padding-top:40px!important;padding-bottom:40px!important}}

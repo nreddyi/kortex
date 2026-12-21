@@ -3520,3 +3520,7 @@ section.nl{background:linear-gradient(180deg,#e9edf8,#e4e9f6)!important}
 .bento-home .bn-sec,.bento-home .hub-sec,.bento-home .hl-band{padding-top:50px!important;padding-bottom:50px!important}
 .bento-home section.bn-sec.ab-sec.home-adv{padding-top:50px!important;padding-bottom:50px!important;margin:0!important}
 .bento-home .hub-sec,.bento-home .bn-sec,.bento-home .hl-band{margin-top:0!important;margin-bottom:0!important}
+
+/* Home: 60px section padding; no extra gap under hero */
+.bento-home .bn-sec,.bento-home .hub-sec,.bento-home .hl-band,.bento-home section.bn-sec.ab-sec.home-adv{padding-top:60px!important;padding-bottom:60px!important}
+.bento-home .fs,.bento-home section.fs{margin-bottom:0!important}

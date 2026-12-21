@@ -3508,3 +3508,10 @@ section.nl .nl-form .bn-btn{padding-top:11px!important;padding-bottom:11px!impor
 @media (max-width:760px){.bento-home .home-hyd.home-hyd-top{padding-top:16px!important;padding-bottom:36px!important}}
 .bento-home .home-hyd.home-hyd-top{padding-top:0!important;margin-top:-24px}
 @media (max-width:760px){.bento-home .home-hyd.home-hyd-top{margin-top:-16px}}
+
+/* Home: Why Hyderabad hidden; re-alternate section backgrounds */
+.bento-home .home-hyd{display:none!important}
+.bento-home section.home-adv{background:#fff!important;background-image:none!important;border:0}
+.bento-home .hub-sec{background:#f3f5fb!important;background-image:none!important}
+.bento-home .hl-soft{background:#fff!important;background-image:none!important}
+section.nl{background:linear-gradient(180deg,#e9edf8,#e4e9f6)!important}

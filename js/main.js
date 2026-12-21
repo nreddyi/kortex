@@ -518,7 +518,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
 
 // News page: highlight the section tab that is in view
 {
-  const tabs=[...document.querySelectorAll('.nw-tabs a')];
+  const tabs=[...document.querySelectorAll('.nw-tabs a:not([hidden])')];
   if(tabs.length){
     const secs=tabs.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
     const bar=document.querySelector('.nw-tabs-wrap'); let lock=0;

@@ -3495,3 +3495,10 @@ section.nl{background:linear-gradient(180deg,#e9edf8,#e4e9f6)!important;border-t
 }
 @media (min-width:861px){.home-hyd .t-hyd ul{align-items:start!important;align-self:center}.home-hyd .t-hyd li{display:block!important;align-self:start}.home-hyd .t-hyd li span{display:block}}
 @media (min-width:861px){.home-hyd .t-hyd ul{align-items:stretch!important}.home-hyd .t-hyd li{align-self:stretch!important}}
+
+/* Newsletter: compact height */
+section.nl{padding:14px 0!important}
+section.nl .nl-box{gap:20px!important;min-height:0!important}
+section.nl .nl-form{padding:5px!important}
+section.nl .nl-form .bn-btn{padding-top:11px!important;padding-bottom:11px!important}
+@media (max-width:760px){section.nl{padding:18px 0!important}}

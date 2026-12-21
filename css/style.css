@@ -3354,3 +3354,12 @@ section.bn-sec:has(.ab2){margin-bottom:60px}
 .s3w-cols li:hover .w-bg{-webkit-text-stroke-color:rgba(252,212,53,.6);transform:translateY(-50%) rotate(-8deg)}
 .s3w-cols li:hover::after{transform:scaleY(1)}
 @media (max-width:760px){.s3w-head{padding:22px}.s3w-cols li{padding:18px 22px;min-height:88px}.s3w-cols .w-bg{font-size:120px}.s3w-cols .w-w{font-size:24px}}
+/* Services page: simple icon grid (replaces tiles) */
+.svl{display:grid;grid-template-columns:repeat(3,1fr);gap:54px 48px;padding:14px 0 10px}
+.svl-i{display:flex;flex-direction:column;align-items:flex-start}
+.svl-ic{width:64px;height:64px;display:grid;place-items:start;margin-bottom:26px}
+.svl-ic svg{width:60px;height:60px;fill:none;stroke:#3a8ef6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.svl-i h3{margin:0 0 8px;font:600 22px/1.25 Sora,sans-serif;letter-spacing:-.02em;color:#0b1430}
+.svl-i p{margin:0;font-size:16px;line-height:1.55;color:#5b6170}
+@media (max-width:1024px){.svl{grid-template-columns:repeat(2,1fr);gap:44px 32px}}
+@media (max-width:760px){.svl{grid-template-columns:1fr;gap:34px}.svl-ic{margin-bottom:16px;width:52px;height:52px}.svl-ic svg{width:48px;height:48px}.svl-i h3{font-size:20px}}

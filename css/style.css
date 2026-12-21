@@ -3444,3 +3444,9 @@ section.nl .nl-box::before,section.nl .nl-box::after{display:none}
 /* Home newsletter: smaller heading */
 section.nl .nl-copy h2{font-size:clamp(22px,2.2vw,30px)!important;line-height:1.15!important}
 @media (max-width:760px){section.nl .nl-copy h2{font-size:22px!important}}
+
+/* Home CTA tile: all four buttons same width (2x2) */
+.t-cta .bn-actions,.t-cta .cta-calls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%}
+.t-cta .cta-calls{margin-top:10px}
+.t-cta .bn-actions .bn-btn,.t-cta .cta-calls .bn-btn{width:100%!important;justify-content:center;box-sizing:border-box}
+@media (max-width:640px){.t-cta .bn-actions,.t-cta .cta-calls{gap:6px!important}.t-cta .cta-calls{margin-top:6px}}

@@ -3017,3 +3017,27 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 }
 /* Kortex page: "Kortex Advantages" title inside the dark tile */
 .ab2 .t-ink .adv-t{color:#fcd435;font-size:clamp(24px,2.2vw,32px);margin:0 0 14px;line-height:1.15}
+.ab2 .t-ink p{font-size:19px!important;line-height:1.5!important}
+@media (max-width:760px){.ab2 .t-ink p{font-size:16px!important}}
+.ab2 .t-ink:has(.adv-t){display:flex;flex-direction:column;justify-content:center}
+.ab2 .t-ink .adv-t+p{margin-top:0!important}
+.ab2 .t-ink:has(.adv-t){display:flex!important;flex-direction:column!important;justify-content:center!important}
+.ab2 .t-ink .adv-t{margin-top:auto}
+.ab2 .t-ink .adv-t+p{margin-bottom:auto!important}
+/* Kortex Advantages: five advantage tiles */
+.ab2{grid-template-areas:"h f1" "h f2" "h f3" "h f4" "h f5"!important;grid-template-rows:repeat(5,auto)!important}
+@media (max-width:1024px){.ab2{grid-template-areas:"h h" "f1 f2" "f3 f4" "f5 f5"!important;grid-template-rows:auto!important}}
+@media (max-width:760px){.ab2{grid-template-areas:"h" "f1" "f2" "f3" "f4" "f5"!important}}
+/* Kortex Advantages: list inside dark box + 3S Framework column */
+.ab2{grid-template-areas:"h k" "h f1" "h f2" "h f3"!important;grid-template-rows:auto 1fr 1fr 1fr!important}
+@media (max-width:1024px){.ab2{grid-template-areas:"h h" "k k" "f1 f1" "f2 f2" "f3 f3"!important;grid-template-rows:auto!important;grid-template-columns:1fr!important}}
+@media (max-width:760px){.ab2{grid-template-areas:"h" "k" "f1" "f2" "f3"!important}}
+.adv-3s h3{font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.02em;margin:6px 0 2px;color:var(--ink)}
+.ab2 .t-ink .adv-t{margin-top:0!important}
+.ab2 .t-ink[style*="grid-area:h"]{justify-content:flex-start!important}
+.ab2 .t-ink .adv-t+p{margin-bottom:0!important}
+.adv-list{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.adv-list li{display:flex;align-items:center;gap:10px;color:#fff;font-size:16px;font-weight:500;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+.adv-list .adv-ic{width:30px;height:30px;border-radius:8px;background:rgba(252,212,53,.14);display:grid;place-items:center;flex:none}
+.adv-list svg{width:16px;height:16px;fill:none;stroke:#fcd435;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.adv-list{grid-template-columns:1fr}.adv-list li{font-size:15px}}

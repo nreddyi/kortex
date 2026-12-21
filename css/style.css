@@ -3371,3 +3371,13 @@ section.bn-sec:has(.ab2){margin-bottom:60px}
 @media (max-width:760px){.svl{gap:14px}.svl-i{padding:22px 20px}}
 .svl-ic svg{stroke:#1c2e7a}
 .svl-i:hover{border-color:#1c2e7a}
+/* Services page: Why Hyderabad horizontal white band */
+.hyd-band{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);align-items:center;gap:40px;padding:34px 38px;border-radius:20px;background:#fff;border:1px solid #e3e7f1;box-shadow:0 10px 30px rgba(11,20,48,.05)}
+.hb-k{display:inline-block;font:600 15px/1 Sora,sans-serif;color:#1c2e7a;padding:7px 12px;border-radius:999px;background:#fcd435;margin-bottom:14px}
+.hb-head h3{margin:0;font:600 clamp(20px,1.8vw,25px)/1.3 Sora,sans-serif;letter-spacing:-.02em;color:#0b1430}
+.hb-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.hb-stats li{display:flex;flex-direction:column;gap:8px;padding:4px 26px;border-left:1px solid #e3e7f1}
+.hb-stats b{font:600 clamp(30px,2.8vw,40px)/1 Sora,sans-serif;letter-spacing:-.03em;color:#1c2e7a}
+.hb-stats span{font-size:15px;line-height:1.45;color:#5b6170}
+@media (max-width:1024px){.hyd-band{grid-template-columns:1fr;gap:24px}.hb-stats li:first-child{border-left:0;padding-left:0}}
+@media (max-width:760px){.hyd-band{padding:26px 22px}.hb-stats{grid-template-columns:1fr;gap:0}.hb-stats li{border-left:0;border-top:1px solid #e3e7f1;padding:16px 0}.hb-stats li:first-child{border-top:0;padding-top:0}}

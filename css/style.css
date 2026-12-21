@@ -3416,3 +3416,4 @@ section.bn-sec:has(.ab2){margin-bottom:60px}
 @media (min-width:1025px){.ab2{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}}
 .ab2 .t-ink p{font-size:16.5px!important;line-height:1.45!important}
 @media (max-width:760px){.ab2 .t-ink p{font-size:15px!important}}
+.s3p-list .p-d{max-width:300px}

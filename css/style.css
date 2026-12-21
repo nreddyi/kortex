@@ -3466,3 +3466,7 @@ section.nl .nl-copy h2{font-size:clamp(22px,2.2vw,30px)!important;line-height:1.
 @media (min-width:1025px){.fs{height:78vh!important;min-height:560px!important;max-height:760px!important}}
 @media (min-width:641px) and (max-width:1024px){.fs{height:68vh!important;min-height:500px!important;max-height:620px!important}}
 @media (max-width:640px){.fs{height:56svh!important;min-height:440px!important;max-height:500px!important}}
+
+/* Home slider: smaller heading */
+.fs-copy h1,.fs-copy h2,.fs-copy.fs-copy-main h1,.fs-copy.fs-copy-main h2{font-size:clamp(30px,3.3vw,48px)!important;line-height:1.1!important}
+@media (max-width:640px){.fs-copy h1,.fs-copy h2,.fs-copy.fs-copy-main h1,.fs-copy.fs-copy-main h2{font-size:25px!important}}

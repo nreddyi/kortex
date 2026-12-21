@@ -3427,3 +3427,8 @@ section.bn-sec:has(.ab2){margin-bottom:60px}
 .hsol-head .hsol-side a.hsol-all{height:auto!important;width:auto!important;min-height:0!important;flex:none!important;padding:13px 22px!important;border-radius:999px!important;display:inline-flex;align-items:center;gap:8px;line-height:1}
 @media (max-width:640px){.hsol-head .hsol-side a.hsol-all{padding:10px 14px!important}}
 @media (max-width:640px){.hsol-head{flex-wrap:wrap!important;gap:14px}.hsol-head>div:first-child{flex:1 1 100%}.hsol-head .hsol-side{flex:1 1 100%;justify-content:space-between}}
+/* Home newsletter: compact */
+.nl-box{padding:30px 44px!important;gap:30px}
+.nl-copy h2{margin:0!important}
+section.nl{padding-top:40px!important;padding-bottom:40px!important}
+@media (max-width:760px){.nl-box{padding:24px 20px!important;gap:18px}section.nl{padding-top:28px!important;padding-bottom:28px!important}}

@@ -3015,3 +3015,5 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
   .strip .strip-info a.strip-li{width:30px;height:30px;padding:0;margin:0;border-radius:8px;justify-content:center;font-size:0;gap:0}
   .strip .strip-info a.strip-li svg{width:15px;height:15px}
 }
+/* Kortex page: "Kortex Advantages" title inside the dark tile */
+.ab2 .t-ink .adv-t{color:#fcd435;font-size:clamp(24px,2.2vw,32px);margin:0 0 14px;line-height:1.15}

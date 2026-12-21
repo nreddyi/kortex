@@ -3108,3 +3108,28 @@ section.bn-sec:has(.ab2){margin-bottom:60px}
 .s3-iso .sl-w{font-size:28px;letter-spacing:-.03em}
 .s3-iso .sl-n{font-size:13px}
 @media (min-width:1025px){.s3-iso{width:min(440px,100%)}}
+/* 3S Framework: data-flow circuit (dark card) */
+.s3.s3-dark{background:radial-gradient(circle at 85% 10%,rgba(252,212,53,.16),transparent 40%),radial-gradient(circle at 10% 90%,rgba(90,110,230,.28),transparent 45%),linear-gradient(160deg,#16215a 0%,#0b1430 70%);border-color:#1f2b63;color:#fff}
+.s3.s3-dark .s3-tag{color:#9fb0ff}
+.s3.s3-dark .s3-head h3{color:#fff}
+.s3.s3-dark .s3-head h3 b{color:#0b1430}
+.s3-cf{display:block;width:min(460px,100%);height:auto;margin:auto;overflow:visible}
+.s3-cf *{stroke-linecap:round;stroke-linejoin:round}
+.s3-cf .cf-bg path{fill:none;stroke:rgba(159,176,255,.13);stroke-width:1.4}
+.s3-cf .cf-bg circle{fill:none;stroke:rgba(159,176,255,.25);stroke-width:1.4}
+.s3-cf .cf-tr{fill:none;stroke:rgba(252,212,53,.55);stroke-width:2}
+.s3-cf .cf-br{fill:none;stroke:rgba(252,212,53,.7);stroke-width:2;stroke-dasharray:4 5;animation:cfDash 1.2s linear infinite}
+.s3-cf .cf-via{fill:#0b1430;stroke:#fcd435;stroke-width:2}
+.s3-cf .cf-ul{stroke:rgba(255,255,255,.18);stroke-width:2}
+.s3-cf .cf-p{fill:#fff6c8;stroke:none;filter:drop-shadow(0 0 4px #fcd435) drop-shadow(0 0 8px #fcd435)}
+.s3-cf .cf-h{fill:#131f55;stroke:#fcd435;stroke-width:2}
+.s3-cf .cf-glow{fill:rgba(252,212,53,.12);stroke:none;transform-box:fill-box;transform-origin:center;animation:cfGlow 3s ease-in-out infinite}
+.s3-cf .cf-hex:nth-of-type(2) .cf-glow{animation-delay:-1s}
+.s3-cf .cf-hex:nth-of-type(3) .cf-glow{animation-delay:-2s}
+.s3-cf .cf-s{font:700 32px Sora,sans-serif;fill:#fcd435;stroke:none;text-anchor:middle;dominant-baseline:central}
+.s3-cf .cf-n{font:600 13px Inter,sans-serif;letter-spacing:.14em;fill:#fcd435;stroke:none}
+.s3-cf .cf-w{font:600 30px Sora,sans-serif;letter-spacing:-.03em;fill:#fff;stroke:none}
+@keyframes cfDash{to{stroke-dashoffset:-18}}
+@keyframes cfGlow{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.18);opacity:1}}
+@media (prefers-reduced-motion:reduce){.s3-cf .cf-br,.s3-cf .cf-glow{animation:none}.s3-cf .cf-p{display:none}}
+.s3.s3-dark{background:radial-gradient(circle at 88% 8%,rgba(120,140,255,.22),transparent 42%),radial-gradient(circle at 8% 92%,rgba(90,110,230,.28),transparent 45%),linear-gradient(160deg,#16215a 0%,#0b1430 70%)}

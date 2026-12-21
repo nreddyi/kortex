@@ -3401,3 +3401,9 @@ section.bn-sec:has(.ab2){margin-bottom:60px}
 .s3p-list:hover li.on:not(:hover) .p-n{background:#eceef4;color:#5b6170}
 @media (max-width:760px){.tile.s3p{grid-template-columns:1fr;padding:26px 20px!important;gap:18px}.s3p-left{gap:10px}.s3p-big{font-size:92px}.s3p-vert{writing-mode:horizontal-tb;transform:none;font-size:18px}.s3p-list li.on{transform:none}.s3p-blob{left:30%;top:45%}.s3p-cube.c1{top:22px;right:20px}}
 @media (min-width:761px){.tile.s3p{grid-template-columns:auto minmax(0,1fr);gap:18px}.s3p-left{gap:10px}.s3p-big{font-size:clamp(84px,7vw,112px)}.s3p-vert{font-size:clamp(15px,1.3vw,19px)}.s3p-list li{padding:16px 18px}.s3p-list li.on,.s3p-list:hover li:hover{transform:translateX(-8px)}}
+/* 3S Framework: descriptions under each heading */
+.s3p-list li{align-items:flex-start}
+.s3p-list .p-tx{display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.s3p-list .p-d{font:400 14px/1.5 Inter,sans-serif;color:#5b6170;max-width:330px}
+@media (min-width:761px){.s3p-list li{padding:14px 18px}.s3p-list{gap:4px}}
+.s3p-list .p-d{max-width:260px}

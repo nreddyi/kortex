@@ -3502,3 +3502,9 @@ section.nl .nl-box{gap:20px!important;min-height:0!important}
 section.nl .nl-form{padding:5px!important}
 section.nl .nl-form .bn-btn{padding-top:11px!important;padding-bottom:11px!important}
 @media (max-width:760px){section.nl{padding:18px 0!important}}
+
+/* Home: top Why Hyderabad - tighter spacing */
+.bento-home .home-hyd.home-hyd-top{padding-top:24px!important;padding-bottom:48px!important}
+@media (max-width:760px){.bento-home .home-hyd.home-hyd-top{padding-top:16px!important;padding-bottom:36px!important}}
+.bento-home .home-hyd.home-hyd-top{padding-top:0!important;margin-top:-24px}
+@media (max-width:760px){.bento-home .home-hyd.home-hyd-top{margin-top:-16px}}

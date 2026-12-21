@@ -3432,3 +3432,11 @@ section.bn-sec:has(.ab2){margin-bottom:60px}
 .nl-copy h2{margin:0!important}
 section.nl{padding-top:40px!important;padding-bottom:40px!important}
 @media (max-width:760px){.nl-box{padding:24px 20px!important;gap:18px}section.nl{padding-top:28px!important;padding-bottom:28px!important}}
+/* Home newsletter: full-width band attached to footer */
+section.nl{position:relative;overflow:hidden;padding:34px 0!important;margin:0!important;background:linear-gradient(180deg,#f1f3fb,#eaeef9);border-top:1px solid #e3e7f1}
+section.nl::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(61,79,163,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(61,79,163,.06) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+section.nl::after{content:"";position:absolute;left:-5%;bottom:-70%;width:40%;height:140%;background:radial-gradient(closest-side,rgba(252,212,53,.22),transparent);pointer-events:none}
+section.nl .nl-box{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;overflow:visible;position:relative;z-index:1}
+section.nl .nl-box::before,section.nl .nl-box::after{display:none}
+.bento-home.fs-home .footer,section.nl+footer,section.nl+.footer{margin-top:0!important}
+@media (max-width:760px){section.nl{padding:28px 0!important}}

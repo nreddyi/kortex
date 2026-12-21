@@ -3524,3 +3524,13 @@ section.nl{background:linear-gradient(180deg,#e9edf8,#e4e9f6)!important}
 /* Home: 60px section padding; no extra gap under hero */
 .bento-home .bn-sec,.bento-home .hub-sec,.bento-home .hl-band,.bento-home section.bn-sec.ab-sec.home-adv{padding-top:60px!important;padding-bottom:60px!important}
 .bento-home .fs,.bento-home section.fs{margin-bottom:0!important}
+
+/* Sitewide: every content section uses 60px top & bottom padding */
+.bn-sec:not(.cta-sec),section.bn-sec.ab-sec,section.bn-sec.gc-sec,section.bn-sec.tm-sec,section.bn-sec.ar-sec,section.bn-sec.nw-sec{padding-top:60px!important;padding-bottom:60px!important}
+.bn-hero.ab-hero{margin-bottom:0!important}
+.bento-home .bn-sec:not(.cta-sec),.bento-home .bn-sec.gc-sec,.bento-home .bn-sec.ab-sec,.bento-home .bn-sec.tm-sec,.bento-home .bn-sec.ar-sec,.bento-home .bn-sec.nw-sec,.bento-home .bn-sec:has(+ .cta-sec),.bn-sec:has(> .ct-grid){padding-top:60px!important;padding-bottom:60px!important}
+.bento-home .bn-sec.cta-sec{padding-top:0!important;padding-bottom:60px!important}
+.bento-home .cta-sec ~ .footer,.bento-home .cta-sec + .footer,.bento-home main:has(> .cta-sec:last-child) ~ .footer{margin-top:0!important}
+
+/* CTA band sections (non-home pages): same 60px top & bottom */
+body:not(.fs-home) .bn-sec.cta-sec{padding-top:60px!important;padding-bottom:60px!important}

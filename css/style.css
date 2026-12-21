@@ -3105,3 +3105,6 @@ section.bn-sec:has(.ab2){margin-bottom:60px}
 .s3-iso polygon,.s3-iso text,.s3-iso .sl-dot,.s3-iso ellipse{stroke:none!important}
 .s3-iso polygon{stroke:rgba(255,255,255,.35)!important;stroke-width:.8!important;stroke-linejoin:round}
 @media (min-width:1025px){.s3-iso{width:min(380px,100%)}}
+.s3-iso .sl-w{font-size:28px;letter-spacing:-.03em}
+.s3-iso .sl-n{font-size:13px}
+@media (min-width:1025px){.s3-iso{width:min(440px,100%)}}

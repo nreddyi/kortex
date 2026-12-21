@@ -3005,3 +3005,13 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
 /* Home ecosystem section: tighter top/bottom spacing */
 .hub-sec{padding-top:56px!important;padding-bottom:56px!important}
 @media (max-width:760px){.hub-sec{padding-top:40px!important;padding-bottom:40px!important}}
+/* Mobile top bar: links left, LinkedIn icon right */
+@media (max-width:760px){
+  .strip .wrap{justify-content:space-between!important;text-align:left;padding-top:6px;padding-bottom:6px}
+  .strip .strip-links{justify-content:flex-start!important;flex-wrap:nowrap}
+  .strip .strip-links a:first-child{padding-left:0}
+  .strip .strip-info{display:flex!important;gap:0}
+  .strip .strip-info>*:not(.strip-li){display:none!important}
+  .strip .strip-info a.strip-li{width:30px;height:30px;padding:0;margin:0;border-radius:8px;justify-content:center;font-size:0;gap:0}
+  .strip .strip-info a.strip-li svg{width:15px;height:15px}
+}

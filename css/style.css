@@ -3470,3 +3470,28 @@ section.nl .nl-copy h2{font-size:clamp(22px,2.2vw,30px)!important;line-height:1.
 /* Home slider: smaller heading */
 .fs-copy h1,.fs-copy h2,.fs-copy.fs-copy-main h1,.fs-copy.fs-copy-main h2{font-size:clamp(30px,3.3vw,48px)!important;line-height:1.1!important}
 @media (max-width:640px){.fs-copy h1,.fs-copy h2,.fs-copy.fs-copy-main h1,.fs-copy.fs-copy-main h2{font-size:25px!important}}
+
+/* Home: Campus Services hidden (Why Hyderabad panel stays) */
+.home-hyd .bn-head,.home-hyd .b2 .t-svc,.home-hyd .b2 .s2-acc{display:none!important}
+.home-hyd .b2{display:block!important}
+.home-hyd .b2 .t-hyd{width:100%;max-width:none}
+
+/* Home: alternating section backgrounds */
+.bento-home .home-hyd{background:#fff!important}
+.bento-home section.home-adv{background:#eef1f9!important;background-image:none!important;border-top:1px solid #e3e8f4;border-bottom:1px solid #e3e8f4}
+.bento-home .hub-sec{background:#fff!important;background-image:none!important}
+.bento-home .hl-soft{background:#f3f5fb!important;background-image:none!important}
+section.nl{background:linear-gradient(180deg,#e9edf8,#e4e9f6)!important;border-top:1px solid #d9e0f0}
+
+/* Home: Why Hyderabad horizontal */
+@media (min-width:861px){
+  .home-hyd .b2 .t-hyd{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);grid-template-rows:auto 1fr;column-gap:56px;align-items:center;padding:40px 48px!important}
+  .home-hyd .t-hyd .t-k{grid-column:1;grid-row:1;align-self:end;margin:0 0 12px}
+  .home-hyd .t-hyd h3{grid-column:1;grid-row:2;align-self:start;margin:0!important;font-size:clamp(20px,1.9vw,26px);line-height:1.25}
+  .home-hyd .t-hyd ul{grid-column:2;grid-row:1 / span 2;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0!important;padding:0}
+  .home-hyd .t-hyd li{border:0!important;border-left:1px solid rgba(255,255,255,.14)!important;padding:6px 0 6px 28px!important;margin:0!important}
+  .home-hyd .t-hyd li:first-child{border-left:0!important;padding-left:0!important}
+  .home-hyd .t-hyd li b{display:block;font-size:clamp(30px,3vw,44px);line-height:1.1;margin-bottom:8px}
+}
+@media (min-width:861px){.home-hyd .t-hyd ul{align-items:start!important;align-self:center}.home-hyd .t-hyd li{display:block!important;align-self:start}.home-hyd .t-hyd li span{display:block}}
+@media (min-width:861px){.home-hyd .t-hyd ul{align-items:stretch!important}.home-hyd .t-hyd li{align-self:stretch!important}}

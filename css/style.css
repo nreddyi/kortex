@@ -3412,3 +3412,7 @@ section.bn-sec:has(.ab2){margin-bottom:60px}
 .adv-hub .ah-core img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover;position:relative;z-index:1}
 .adv-hub .ah-core{box-shadow:0 0 0 8px rgba(252,212,53,.14),0 0 0 18px rgba(252,212,53,.06),0 10px 30px rgba(74,85,162,.45)}
 @media (min-width:761px){.tile.s3p{gap:34px;padding-left:30px!important}.s3p-list li.on,.s3p-list:hover li:hover{transform:none}}
+/* Kortex Advantage narrower, 3S wider */
+@media (min-width:1025px){.ab2{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}}
+.ab2 .t-ink p{font-size:16.5px!important;line-height:1.45!important}
+@media (max-width:760px){.ab2 .t-ink p{font-size:15px!important}}

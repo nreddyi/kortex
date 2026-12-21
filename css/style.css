@@ -2999,3 +2999,6 @@ body:has(.ct-grid) main{padding-bottom:0!important;margin-bottom:0!important}
   .hsol.hsol-slider .hs-card-top{padding-left:4px;padding-right:2px;gap:10px}
   .hsol.hsol-slider .hs-card h3{white-space:nowrap;font-size:clamp(12.5px,calc((100cqi - 56px)/12.5),19px);letter-spacing:-.03em}
 }
+/* India number only: single phone pill spans the full row */
+.ar-calls>a:only-child,.ct-calls>a:only-child,.mnav-phones>a:only-child{grid-column:1/-1;flex:1 1 100%}
+.ar-calls>a:only-child{flex:none}

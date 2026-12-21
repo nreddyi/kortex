@@ -3417,3 +3417,13 @@ section.bn-sec:has(.ab2){margin-bottom:60px}
 .ab2 .t-ink p{font-size:16.5px!important;line-height:1.45!important}
 @media (max-width:760px){.ab2 .t-ink p{font-size:15px!important}}
 .s3p-list .p-d{max-width:300px}
+/* 3S: keep gradient glyphs fully visible */
+.s3p-big{display:inline-block;padding:.08em .06em .06em .1em;line-height:.9;letter-spacing:-.05em}
+/* Home Our Solutions: View Solutions button top-right */
+.hsol-side{display:flex;align-items:center;gap:12px;flex:none}
+.hsol-all{white-space:nowrap}
+@media (max-width:640px){.hsol-all{padding:10px 14px;font-size:13.5px}.hsol-all svg{display:none}}
+.hsol-head .hsol-side{align-self:flex-end;height:auto}
+.hsol-head .hsol-side a.hsol-all{height:auto!important;width:auto!important;min-height:0!important;flex:none!important;padding:13px 22px!important;border-radius:999px!important;display:inline-flex;align-items:center;gap:8px;line-height:1}
+@media (max-width:640px){.hsol-head .hsol-side a.hsol-all{padding:10px 14px!important}}
+@media (max-width:640px){.hsol-head{flex-wrap:wrap!important;gap:14px}.hsol-head>div:first-child{flex:1 1 100%}.hsol-head .hsol-side{flex:1 1 100%;justify-content:space-between}}

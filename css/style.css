@@ -3534,3 +3534,17 @@ section.nl{background:linear-gradient(180deg,#e9edf8,#e4e9f6)!important}
 
 /* CTA band sections (non-home pages): same 60px top & bottom */
 body:not(.fs-home) .bn-sec.cta-sec{padding-top:60px!important;padding-bottom:60px!important}
+
+/* Home: Ready When You Are - single line, white tile */
+.bento-home .b3 .t-cta{background:#fff!important;border:1px solid #dfe5f2!important;box-shadow:0 10px 30px rgba(11,20,48,.07)!important;justify-content:center!important}
+.bento-home .b3 .t-cta h2{color:#0b1430!important;white-space:nowrap;margin:0 0 20px!important}
+.t-cta .bn-actions .bn-btn-w{background:#0b1430!important;color:#fff!important;border:1px solid #0b1430!important}
+.t-cta .cta-calls .bn-btn-w,.t-cta .cta-calls .bn-btn{background:#fff!important;color:#0b1430!important;border:1px solid #cfd6ea!important}
+.t-cta .bn-btn-w svg:not(.flag):not(.ic-fill),.t-cta .cta-calls .bn-btn svg:not(.flag){stroke:currentColor}
+.bento-home .b3 .t-cardp .t-over h3{font-size:clamp(20px,1.7vw,25px)!important;white-space:nowrap;max-width:none!important;line-height:1.2!important}
+@media (max-width:760px){.bento-home .b3 .t-cardp .t-over h3{font-size:clamp(13px,3.9vw,19px)!important}}
+
+/* Home: Planning / Ready section - shorter */
+.bento-home .b3{grid-template-rows:minmax(220px,auto)!important}
+@media (min-width:641px){.bento-home .b3 .t-cta{padding:26px 32px!important}.bento-home .b3 .t-cta h2{margin:0 0 16px!important}}
+@media (max-width:760px){.bento-home .b3 .t-cardp{min-height:200px!important}}

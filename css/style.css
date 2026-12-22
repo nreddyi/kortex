@@ -3554,3 +3554,13 @@ body:not(.fs-home) .bn-sec.cta-sec{padding-top:60px!important;padding-bottom:60p
 .nw-subrow .nw-sub{margin:0}
 @media (max-width:640px){.nw-subrow{gap:10px}.nw-subrow .nw-sub{flex:1;width:auto}.nw-subrow .nw-all{padding:9px 14px;font-size:13.5px}}
 #dcnews .nw-head h2,#articles .nw-head h2{margin-bottom:0}
+
+/* Inner pages: alternating section backgrounds (like Home) */
+body:not(.fs-home) section.bn-sec:not(.ab-hero){background:#fff!important;background-image:none!important}
+body:not(.fs-home) section.bn-sec.ab-sec{background:#eef1f9!important;border-top:1px solid #e3e8f4;border-bottom:1px solid #e3e8f4}
+body:not(.fs-home) section.bn-sec.cta-sec{background:#f3f5fb!important}
+body:not(.fs-home) section.bn-sec.ab-sec + section.bn-sec.cta-sec{background:#fff!important}
+body:not(.fs-home) section.bn-sec.tm-sec,body:not(.fs-home) section.bn-sec.gc-sec{background:#f3f5fb!important}
+body:not(.fs-home) section.bn-sec.nw-sec.nw-alt{background:#f3f5fb!important}
+body:not(.fs-home) section.bn-sec.tm-sec,body:not(.fs-home) section.bn-sec.gc-sec{background:#fff!important}
+body:not(.fs-home) > footer,body:not(.fs-home) footer.footer{margin-top:0!important}

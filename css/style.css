@@ -3573,3 +3573,4 @@ body:not(.fs-home) > footer,body:not(.fs-home) footer.footer{margin-top:0!import
   .hsol-sx .sx-help{display:none}
 }
 @media (max-width:760px){.bento-home .hsol-arrows{display:none!important}}
+@media (max-width:760px){.bento-home .hsol-all,.bento-home .hsol-side{display:none!important}}

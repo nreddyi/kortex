@@ -7,7 +7,7 @@ window.kxSend = function (subject, fields, o) {
   const note = o.note, btn = o.btn;
   const payload = Object.assign({}, fields, {
     _subject: subject, _template: 'table', _captcha: 'false', _honey: '',
-    _autoresponse: 'Thank you for contacting Kortex Data Park. We have received your message and our team will get back to you within 24 hours. For anything urgent, call +91 98765 43210 or write to info@kortexdata.in.',
+    _autoresponse: 'Thank you for contacting Kortex Data Park. We have received your message and our team will get back to you within 24 hours. For anything urgent, call +91 87124 71666 or write to info@kortexdata.in.',
     'Page': location.href
   });
   if (fields.Email) { payload._replyto = fields.Email; payload.email = fields.Email; delete payload.Email; }   // FormSubmit needs a lowercase 'email' field for the visitor autoreply
@@ -16,7 +16,7 @@ window.kxSend = function (subject, fields, o) {
   const mailFallback = () => 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(Object.keys(fields).map(k => k + ': ' + fields[k]).join('\n'));
   const fail = () => {
     if (btn) { btn.disabled = false; btn.style.opacity = ''; }
-    if (note) { note.innerHTML = 'We could not send your message just now. Please <a href="' + mailFallback() + '" style="text-decoration:underline;font-weight:600">email us directly</a> or call +91 98765 43210.'; note.style.color = '#b42318'; }
+    if (note) { note.innerHTML = 'We could not send your message just now. Please <a href="' + mailFallback() + '" style="text-decoration:underline;font-weight:600">email us directly</a> or call +91 87124 71666.'; note.style.color = '#b42318'; }
   };
   // Google mail endpoint (Apps Script → Gmail/Google Workspace SMTP). When set, leads are sent through the site owner's Google account.
   if (KX_MAIL_ENDPOINT) {

@@ -31,7 +31,7 @@ function doPost(e) {
         subject: news ? 'You are subscribed - Kortex Data Park' : 'Thank you for contacting Kortex Data Park',
         htmlBody: '<div style="font-family:Arial,sans-serif;color:#222;max-width:560px"><p>Thank you for ' +
           (news ? 'subscribing to Kortex Data Park updates.' : 'contacting Kortex Data Park. We have received your message and our team will get back to you within 24 hours.') +
-          '</p><p>For anything urgent, call +91 98765 43210 or write to info@kortexdata.in.</p><p>- Team Kortex Data Park</p></div>',
+          '</p><p>For anything urgent, call +91 87124 71666 or write to info@kortexdata.in.</p><p>- Team Kortex Data Park</p></div>',
         replyTo: TO, name: 'Kortex Data Park'
       });
     }

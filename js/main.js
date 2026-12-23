@@ -10,7 +10,7 @@ window.kxSend = function (subject, fields, o) {
     _autoresponse: 'Thank you for contacting Kortex Data Park. We have received your message and our team will get back to you within 24 hours. For anything urgent, call +91 98765 43210 or write to info@kortexdata.in.',
     'Page': location.href
   });
-  if (fields.Email) payload._replyto = fields.Email;
+  if (fields.Email) { payload._replyto = fields.Email; payload.email = fields.Email; delete payload.Email; }   // FormSubmit needs a lowercase 'email' field for the visitor autoreply
   if (btn) { btn.disabled = true; btn.style.opacity = '.7'; }
   try { sessionStorage.setItem('kxLead', JSON.stringify({ name: fields.Name || fields['First name'] || '', kind: o.kind || 'enquiry' })); } catch (e) {}
   const mailFallback = () => 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(Object.keys(fields).map(k => k + ': ' + fields[k]).join('\n'));
@@ -24,20 +24,14 @@ window.kxSend = function (subject, fields, o) {
     const done = () => { if (o.inline) { o.inline(); if (btn) btn.disabled = false; } else location.href = 'thank-you.html?k=' + encodeURIComponent(o.kind || 'enquiry'); };
     return fetch(KX_MAIL_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).then(done).catch(fail);
   }
-  if (o.inline) {
-    // Newsletter boxes: stay on the page
-    return fetch('https://formsubmit.co/ajax/' + TO, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload)
-    }).then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || j.success === 'false' || j.success === false) throw new Error('send failed'); }))
-      .then(() => { o.inline(); if (btn) btn.disabled = false; }).catch(fail);
-  }
-  // Everything else: submit straight to the mail service, which sends the lead and lands the visitor on the thank-you page
-  payload._next = new URL('thank-you.html?k=' + encodeURIComponent(o.kind || 'enquiry'), location.href).href;
-  const form = document.createElement('form');
-  form.method = 'POST'; form.action = 'https://formsubmit.co/' + TO; form.style.display = 'none';
-  Object.keys(payload).forEach(k => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = payload[k]; form.appendChild(i); });
-  document.body.appendChild(form);
-  form.submit();
+  // FormSubmit fallback (AJAX): send the lead, then land the visitor on OUR thank-you page
+  return fetch('https://formsubmit.co/ajax/' + TO, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload)
+  }).then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || j.success === 'false' || j.success === false) { console.warn('Form service said:', j.message || r.status); throw new Error('send failed'); } }))
+    .then(() => {
+      if (o.inline) { o.inline(); if (btn) btn.disabled = false; }
+      else location.href = 'thank-you.html?k=' + encodeURIComponent(o.kind || 'enquiry');
+    }).catch(fail);
 };
 
 {

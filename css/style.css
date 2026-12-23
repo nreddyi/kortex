@@ -3602,3 +3602,45 @@ body:not(.fs-home) > footer,body:not(.fs-home) footer.footer{margin-top:0!import
 .ty-card{padding:56px 48px 48px!important;max-width:620px!important}
 .ty-lead{margin:0 auto 28px!important;font-size:20px!important}
 @media (max-width:760px){.ty-card{padding:40px 20px 32px!important}}
+
+/* Thank-you page: corporate hero */
+.ty-hero{min-height:calc(100vh - 126px);display:flex;align-items:center;padding:70px 0!important;margin:0!important;text-align:center}
+.ty-hero .wrap{width:100%}
+.ty-in{display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
+.ty-hero .ty-ok{width:96px;height:96px;margin:0 0 22px;background:rgba(252,212,53,.12);box-shadow:0 0 0 10px rgba(252,212,53,.08)}
+.ty-hero .ty-ring{stroke:#fcd435}
+.ty-hero .ty-tick{stroke:#fff}
+.ty-brand{font:600 12px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fcd435;margin-bottom:16px}
+.ty-hero h1{font-size:clamp(40px,5.4vw,68px)!important;line-height:1.05;color:#fff;margin:0 0 14px!important}
+.ty-hero .ty-lead{color:#c9d1ea!important;font-size:clamp(18px,1.7vw,22px)!important;margin:0 auto!important}
+.ty-rule{width:56px;height:3px;border-radius:3px;background:#fcd435;margin:30px 0 26px}
+.ty-count{color:#9fb0d8;font-size:15px;margin:0 0 14px}
+.ty-count b{color:#fff;font-variant-numeric:tabular-nums}
+.ty-bar{width:min(320px,80vw);height:4px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:28px}
+.ty-bar i{display:block;height:100%;width:0;background:#fcd435;transition:width 1s linear}
+.ty-btn{margin:0}
+@media (max-width:760px){.ty-hero{min-height:calc(100vh - 110px);padding:48px 0!important}}
+.ty-in>*{order:0!important}
+.bento-home .ty-hero .ty-count,.ty-hero p.ty-count{color:#c9d1ea!important;font-size:15px!important;max-width:none!important}
+.bento-home .ty-hero .ty-lead{max-width:none!important}
+.bento-home .ab-hero.ty-hero .bn-hero-bg .ph{opacity:.32!important}
+.bento-home .ab-hero.ty-hero{background:#0b1430}
+
+/* Thank-you: full-bleed photo splash */
+.bento-home .ab-hero.ty-hero{background:#0b1430;overflow:hidden}
+.bento-home .ab-hero.ty-hero .bn-hero-bg .ph{background:url("../images/partner-become.webp") center 35%/cover no-repeat!important;opacity:1!important;filter:none!important;animation:none!important;transform:none!important}
+.ty-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(28,46,122,.80) 0%,rgba(74,85,162,.66) 50%,rgba(11,20,48,.82) 100%)}
+.ty-bokeh{position:absolute;inset:0;z-index:1;pointer-events:none}
+.ty-bokeh i{position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+.ty-bokeh i:nth-child(1){width:220px;height:220px;left:6%;top:12%}
+.ty-bokeh i:nth-child(2){width:120px;height:120px;left:30%;top:70%}
+.ty-bokeh i:nth-child(3){width:180px;height:180px;left:46%;top:-4%}
+.ty-bokeh i:nth-child(4){width:260px;height:260px;right:8%;top:8%}
+.ty-bokeh i:nth-child(5){width:150px;height:150px;right:20%;bottom:6%}
+.ty-bokeh i:nth-child(6){width:90px;height:90px;left:3%;bottom:10%}
+.ty-hero h1{font-weight:800!important;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(48px,10vw,150px)!important;line-height:1!important;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+.ty-hero .ty-lead{font-size:clamp(18px,2vw,26px)!important;margin-top:8px!important}
+.ty-bar{margin:34px 0 14px!important}
+.ty-bar i{transition:width 5s linear!important}
+.ty-count a{color:#fcd435;text-decoration:underline;text-underline-offset:3px;margin-left:4px}
+.bento-home .ty-hero h1{max-width:none!important;white-space:nowrap;font-size:clamp(44px,9.5vw,136px)!important}

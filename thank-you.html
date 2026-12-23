@@ -9,28 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223i">
+<link rel="stylesheet" href="css/style.css?v=20261223j">
+<noscript><meta http-equiv="refresh" content="5;url=index.html"></noscript>
 </head>
-<body class="bento-home">
-<div class="strip">
-  <div class="wrap">
-    <div class="strip-links"><a href="gcc.html">GCC Connect</a><a href="solutions.html#jv" data-jv-call>Joint Venture</a></div>
-    <div class="strip-info"><a href="tel:+919876543210" aria-label="India phone"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".7"/></svg>+91 98765 43210</a><a href="mailto:info@kortexdata.in"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>info@kortexdata.in</a><a href="#" class="strip-li" target="_blank" rel="noopener" aria-label="Kortex on LinkedIn (opens in a new tab)"><svg class="ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></div>
-  </div>
-</div>
-<header class="site-header">
-  <div class="wrap">
-    <a href="index.html" class="logo"><img class="lg-dark" src="images/logo-dark.webp" alt="Kortex Data Park"><img class="lg-light" src="images/logo.webp" alt="Kortex Data Park"></a>
-    <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">Kortex</a><a href="solutions.html">Solutions</a><a href="services.html">Services</a><a href="team.html">Team</a><a href="news.html">News</a></nav>
-    <a href="contact.html" class="btn btn-ink header-cta">Contact Us <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span></button>
-  </div>
-</header>
-<div class="mnav" id="mnav">
-  <div class="mnav-head"><img src="images/logo-dark.webp" alt="Kortex Data Park"><button id="mnavClose" aria-label="Close menu">&times;</button></div>
-  <a href="index.html">Home<span>01</span></a><a href="about.html">Kortex<span>02</span></a><a href="solutions.html">Solutions<span>03</span></a><a href="services.html">Services<span>04</span></a><a href="team.html">Team<span>05</span></a><a href="gcc.html">GCC Connect<span>06</span></a><a href="news.html">News<span>07</span></a><a href="contact.html">Contact Us<span>08</span></a>
-  <div class="mnav-phones"><a href="tel:+919876543210" aria-label="India phone"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".7"/></svg>+91 98765 43210</a><a class="mnav-mail" href="mailto:info@kortexdata.in"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>info@kortexdata.in</a></div>
-</div>
+<body class="bento-home ty-page">
 <main>
 <section class="bn-hero ab-hero ty-hero">
   <div class="bn-hero-bg" aria-hidden="true"><span class="ph"></span></div>
@@ -39,7 +21,6 @@
     <h1 id="tyTitle">Thank You</h1>
     <p class="ty-lead" id="tyLead">We&rsquo;ll reach you soon.</p>
     <div class="ty-bar" aria-hidden="true"><i id="tyBar"></i></div>
-    <p class="ty-count" role="status">Taking you to the home page&hellip; <a href="index.html">Go now</a></p>
   </div>
 </section>
 </main>
@@ -49,31 +30,9 @@
   if(name) document.getElementById('tyLead').textContent=name+', we\u2019ll reach you soon.';
   var bar=document.getElementById('tyBar');
   requestAnimationFrame(function(){requestAnimationFrame(function(){bar.style.width='100%';});});
-  setTimeout(function(){location.href='index.html';},5000);
+  setTimeout(function(){location.replace('index.html');},4000);
 })();
 </script>
-<footer class="footer">
-  <div class="wrap">
-    <div class="f-top">
-      <div class="f-brand">
-        <img src="images/logo.webp" alt="Kortex Data Park">
-        <p>Kortex Data Park — DC-Ready Infrastructure Park | 30 Acres | 200 MW | Dedicated Power | Hyderabad, India</p>
-        <div class="f-social">
-          <a href="#" aria-label="LinkedIn"><svg class="ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-          <a href="#" aria-label="X (Twitter)"><svg class="ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></svg></a>
-        </div>
-      </div>
-      <div class="f-col"><h4>Solutions</h4><a href="solutions.html#lease">Lease DC-Ready Land</a><a href="solutions.html#own">Own DC-Ready Land</a><a href="solutions.html#jv">Joint Venture Partnership</a><a href="solutions.html#built">Built-to-Suit</a><a href="solutions.html#gcc">GCC and India Entry</a></div>
-      <div class="f-col"><h4>Services</h4><a href="services.html#operations">Park Operations</a><a href="services.html#power">Power Management</a><a href="services.html#network">Network &amp; Connectivity</a><a href="services.html#partner">Partner Assistance</a><a href="services.html#compliance">Compliance</a><a href="services.html#epc">EPC &amp; Construction</a></div>
-      <div class="f-col"><h4>Company</h4><a href="about.html">Kortex</a><a href="team.html">Team</a><a href="gcc.html">GCC Connect</a><a href="contact.html">Contact Us</a></div>
-      <div class="f-news"><h4>Find Us In Your Inbox!</h4><p>Campus updates and India DC news.</p><form><input type="email" placeholder="Email address" required aria-label="Email address"><button type="submit" aria-label="Subscribe Now"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></form></div>
-    </div>
-    <div class="f-bottom">
-      <span>© <span data-year>2026</span> Kortex Digital Infrastructure Inc. All rights reserved.</span>
-      <nav><a href="#">Sitemap</a><a href="#">Privacy &amp; Policy</a><a href="#">Terms &amp; Condition</a></nav>
-    </div>
-  </div>
-</footer>
-<script src="js/main.js?v=20261223i"></script>
+
 </body>
 </html>

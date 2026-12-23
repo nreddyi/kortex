@@ -25,13 +25,14 @@ window.kxSend = function (subject, fields, o) {
     return fetch(KX_MAIL_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).then(done).catch(fail);
   }
   // FormSubmit fallback (AJAX): send the lead, then land the visitor on OUR thank-you page
+  // keepalive lets the request finish even while the browser moves on to the thank-you page
+  let moved = false;
+  const go = () => { if (moved) return; moved = true; if (o.inline) { o.inline(); if (btn) btn.disabled = false; } else location.href = 'thank-you.html?k=' + encodeURIComponent(o.kind || 'enquiry'); };
+  const slow = setTimeout(go, 2500);   // never leave the visitor stuck on a greyed-out button if the mail service is slow
   return fetch('https://formsubmit.co/ajax/' + TO, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload)
+    method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload)
   }).then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || j.success === 'false' || j.success === false) { console.warn('Form service said:', j.message || r.status); throw new Error('send failed'); } }))
-    .then(() => {
-      if (o.inline) { o.inline(); if (btn) btn.disabled = false; }
-      else location.href = 'thank-you.html?k=' + encodeURIComponent(o.kind || 'enquiry');
-    }).catch(fail);
+    .then(() => { clearTimeout(slow); go(); }).catch(() => { clearTimeout(slow); if (!moved) fail(); });
 };
 
 {

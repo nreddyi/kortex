@@ -1,3 +1,45 @@
+// ---- Lead delivery: every form posts to info@kortexdata.in (FormSubmit) then shows the thank-you page ----
+// Paste the Google Apps Script web-app URL here (see mail-endpoint/README.md). Leave empty to use the FormSubmit fallback.
+const KX_MAIL_ENDPOINT = '';
+window.kxSend = function (subject, fields, o) {
+  o = o || {};
+  const TO = 'info@kortexdata.in';
+  const note = o.note, btn = o.btn;
+  const payload = Object.assign({}, fields, {
+    _subject: subject, _template: 'table', _captcha: 'false', _honey: '',
+    _autoresponse: 'Thank you for contacting Kortex Data Park. We have received your message and our team will get back to you within 24 hours. For anything urgent, call +91 98765 43210 or write to info@kortexdata.in.',
+    'Page': location.href
+  });
+  if (fields.Email) payload._replyto = fields.Email;
+  if (btn) { btn.disabled = true; btn.style.opacity = '.7'; }
+  try { sessionStorage.setItem('kxLead', JSON.stringify({ name: fields.Name || fields['First name'] || '', kind: o.kind || 'enquiry' })); } catch (e) {}
+  const mailFallback = () => 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(Object.keys(fields).map(k => k + ': ' + fields[k]).join('\n'));
+  const fail = () => {
+    if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+    if (note) { note.innerHTML = 'We could not send your message just now. Please <a href="' + mailFallback() + '" style="text-decoration:underline;font-weight:600">email us directly</a> or call +91 98765 43210.'; note.style.color = '#b42318'; }
+  };
+  // Google mail endpoint (Apps Script → Gmail/Google Workspace SMTP). When set, leads are sent through the site owner's Google account.
+  if (KX_MAIL_ENDPOINT) {
+    const body = new URLSearchParams({ subject: subject, kind: o.kind || 'enquiry', replyTo: fields.Email || '', page: location.href, _honey: '', fields: JSON.stringify(fields) });
+    const done = () => { if (o.inline) { o.inline(); if (btn) btn.disabled = false; } else location.href = 'thank-you.html?k=' + encodeURIComponent(o.kind || 'enquiry'); };
+    return fetch(KX_MAIL_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).then(done).catch(fail);
+  }
+  if (o.inline) {
+    // Newsletter boxes: stay on the page
+    return fetch('https://formsubmit.co/ajax/' + TO, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload)
+    }).then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || j.success === 'false' || j.success === false) throw new Error('send failed'); }))
+      .then(() => { o.inline(); if (btn) btn.disabled = false; }).catch(fail);
+  }
+  // Everything else: submit straight to the mail service, which sends the lead and lands the visitor on the thank-you page
+  payload._next = new URL('thank-you.html?k=' + encodeURIComponent(o.kind || 'enquiry'), location.href).href;
+  const form = document.createElement('form');
+  form.method = 'POST'; form.action = 'https://formsubmit.co/' + TO; form.style.display = 'none';
+  Object.keys(payload).forEach(k => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = payload[k]; form.appendChild(i); });
+  document.body.appendChild(form);
+  form.submit();
+};
+
 {
   // Header shadow on scroll
   const header = document.querySelector('.site-header');
@@ -52,16 +94,20 @@
     form.addEventListener('submit', e => {
       e.preventDefault();
       const f = new FormData(form);
-      const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')}\nEnquiry: ${f.get('type')}\n\n${f.get('message') || ''}`;
-      location.href = `mailto:${form.dataset.mail || 'info@kortexdata.in'}?subject=${encodeURIComponent('Kortex enquiry: ' + f.get('type'))}&body=${encodeURIComponent(body)}`;
-      document.getElementById('formNote').textContent = 'Opening your email app with your message…';
+      kxSend('Kortex enquiry: ' + f.get('type'), {
+        'Enquiry type': f.get('type'), 'Name': f.get('name'), 'Company': f.get('company'),
+        'Email': f.get('email'), 'Phone': f.get('phone'), 'Message': f.get('message') || ''
+      }, { note: document.getElementById('formNote'), btn: form.querySelector('[type=submit]'), kind: 'enquiry' });
     });
   }
 
   // Newsletter (front-end only)
   document.querySelectorAll('.f-news form').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault();
-    f.outerHTML = '<p style="color:#fcd435;margin:0">Thanks — you\'re subscribed.</p>';
+    const inp = f.querySelector('input[type=email]');
+    if (!inp || !inp.checkValidity()) { inp && inp.focus(); return; }
+    kxSend('Newsletter subscription', { 'Email': inp.value.trim() }, { btn: f.querySelector('button'), kind: 'newsletter',
+      inline: () => { f.outerHTML = '<p style="color:#fcd435;margin:0">Thanks — you\'re subscribed.</p>'; } });
   }));
 
   // Footer year
@@ -84,7 +130,8 @@
     document.querySelectorAll('.th-panel').forEach(p => p.classList.toggle('on', p.id === b.dataset.t));
   }));
   document.querySelectorAll('.th-sub').forEach(f => f.addEventListener('submit', e => {
-    e.preventDefault(); f.outerHTML = '<p style="color:#fff;font-weight:500;margin:0">Thanks — you\'re subscribed!</p>';
+    e.preventDefault(); const inp = f.querySelector('input[type=email]'); if (inp && !inp.checkValidity()) { inp.focus(); return; }
+    kxSend('Newsletter subscription', { 'Email': inp ? inp.value.trim() : '' }, { btn: f.querySelector('button'), kind: 'newsletter', inline: () => { f.outerHTML = '<p style="color:#fff;font-weight:500;margin:0">Thanks — you\'re subscribed!</p>'; } });
   }));
 }
 
@@ -205,7 +252,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
   const inp=f.querySelector('input[type=email]');
   if(!inp.value||!inp.checkValidity()){f.classList.add('err');inp.focus();return}
   f.classList.remove('err');
-  f.innerHTML='<p class="nl-msg">Thanks — you\'re subscribed! Look out for Kortex updates in your inbox.</p>';
+  kxSend('Newsletter subscription',{'Email':inp.value.trim()},{btn:f.querySelector('button'),kind:'newsletter',inline:()=>{f.innerHTML='<p class="nl-msg">Thanks — you\'re subscribed! Look out for Kortex updates in your inbox.</p>';}});
 }));
 
 // GCC Connect form: check required fields, then open email app with the details
@@ -218,9 +265,10 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     const note=document.getElementById('gccNote');
     if(bad){note.textContent='Please fill in all required fields.';bad.focus();return;}
     const f=new FormData(g);
-    const body=`Business email: ${f.get('email')}\nName: ${f.get('first')} ${f.get('last')}\nJob title: ${f.get('title')}\nCompany: ${f.get('company')}\nCountry: ${f.get('country')}\nRequest a call: ${f.get('call')?'Yes':'No'}\n\n${f.get('comments')||''}`;
-    location.href=`mailto:${g.dataset.mail||'info@kortexdata.in'}?subject=${encodeURIComponent('GCC Connect assessment: '+f.get('company'))}&body=${encodeURIComponent(body)}`;
-    note.textContent='Opening your email app with your details…';
+    kxSend('GCC Connect assessment: '+f.get('company'),{
+      'Name':f.get('first')+' '+f.get('last'),'Email':f.get('email'),'Job title':f.get('title'),'Company':f.get('company'),
+      'Country':f.get('country'),'Request a call':f.get('call')?'Yes':'No','Comments':f.get('comments')||''
+    },{note:note,btn:g.querySelector('[type=submit]'),kind:'gcc'});
   });
   g.querySelectorAll('.gc-f [required]').forEach(el=>el.addEventListener('input',()=>el.closest('.gc-f').classList.remove('err')));
 })();
@@ -264,9 +312,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
       });
       if(bad){note.textContent='Please fill in all fields correctly.';bad.focus();return;}
       const v=k=>f[k].value.trim();
-      const body=`Joint Venture enquiry\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\n\n${v('message')}`;
-      location.href=`mailto:info@kortexdata.in?subject=${encodeURIComponent('Joint Venture enquiry')}&body=${encodeURIComponent(body)}`;
-      note.textContent='Opening your email app with your enquiry…';
+      kxSend('Joint Venture enquiry',{'Name':v('name'),'Company':v('company'),'Email':v('email'),'Phone':v('phone'),'Message':v('message')},{note:note,btn:f.querySelector('[type=submit]'),kind:'jv'});
     });
   }
 }
@@ -313,9 +359,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
       });
       if(bad){note.textContent='Please fill in all required fields correctly.';bad.focus();return;}
       const v=k=>f[k].value.trim();
-      const body=`Partner application\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nPartner: ${v('partner')}\n\n${v('message')}`;
-      location.href=`mailto:info@kortexdata.in?subject=${encodeURIComponent('Partner application: '+v('partner'))}&body=${encodeURIComponent(body)}`;
-      note.textContent='Opening your email app with your application…';
+      kxSend('Partner application: '+v('partner'),{'Name':v('name'),'Company':v('company'),'Email':v('email'),'Phone':v('phone'),'Partner type':v('partner'),'Message':v('message')},{note:note,btn:f.querySelector('[type=submit]'),kind:'partner'});
     });
   }
 }
@@ -362,9 +406,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
       });
       if(bad){note.textContent='Please fill in all fields correctly.';bad.focus();return;}
       const v=k=>f[k].value.trim();
-      const body=`Data-centre project enquiry\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nMW Requirement: ${v('mw')}\n\n${v('message')}`;
-      location.href=`mailto:info@kortexdata.in?subject=${encodeURIComponent('Project enquiry: '+v('company'))}&body=${encodeURIComponent(body)}`;
-      note.textContent='Opening your email app with your enquiry…';
+      kxSend('Project enquiry: '+v('company'),{'Name':v('name'),'Company':v('company'),'Email':v('email'),'Phone':v('phone'),'MW requirement':v('mw'),'Message':v('message')},{note:note,btn:f.querySelector('[type=submit]'),kind:'project'});
     });
   }
 }

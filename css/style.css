@@ -3771,3 +3771,5 @@ body.ty-page .ty-bar i{transition:width 4s linear}
 .ib-band.bb-b .bb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
 .ib-band.bb-b .bb-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.0),rgba(11,20,48,.06))}
 @media (max-width:860px){.ib-band.bb-b{grid-template-columns:1fr}.ib-band.bb-b .bb-img{order:-1;min-height:240px}.ib-band.bb-b .bb-tx{padding:28px 24px 32px}}
+
+.ib-band.bb-b .bb-img img{object-position:center 28%}

@@ -3758,3 +3758,16 @@ body.ty-page .ty-bar i{transition:width 4s linear}
 .ib-band.bb-c .bb-ic{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
 .ib-band.bb-c .bb-ic svg{stroke:#fcd435}
 @media (max-width:700px){.ib-band.bb-b,.ib-band.bb-c{flex-direction:column;align-items:flex-start}.ib-band.bb-b .bb-ic,.ib-band.bb-c .bb-ic{width:64px;height:64px;border-radius:18px}.ib-band .bb-ic svg{width:30px;height:30px}}
+
+/* expertise: own section + button */
+.ex-sec .ib-band{margin-top:0}
+.ib-band .bb-btn{margin-top:24px}
+.ib-band.bb-b .bb-tx p{margin-bottom:0}
+
+/* expertise: 2-column, text left + team photo right */
+.ib-band.bb-b{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0;padding:0;overflow:hidden;align-items:stretch}
+.ib-band.bb-b .bb-tx{padding:clamp(32px,4.6vw,68px) clamp(28px,4vw,56px);align-self:center}
+.ib-band.bb-b .bb-img{position:relative;min-height:360px}
+.ib-band.bb-b .bb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+.ib-band.bb-b .bb-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.0),rgba(11,20,48,.06))}
+@media (max-width:860px){.ib-band.bb-b{grid-template-columns:1fr}.ib-band.bb-b .bb-img{order:-1;min-height:240px}.ib-band.bb-b .bb-tx{padding:28px 24px 32px}}

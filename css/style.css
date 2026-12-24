@@ -3781,3 +3781,42 @@ body.ty-page .ty-bar i{transition:width 4s linear}
 }
 @media (min-width:861px){.ib-band.bb-b h3{font-size:clamp(17px,1.75vw,25px)}}
 @media (max-width:860px){.ib-band.bb-b h3{font-size:clamp(20px,5vw,24px)}}
+
+/* typography variants for the expertise heading */
+.ib-band .bb-h .t2{font-family:Sora,Inter,sans-serif}
+/* A: emphasis inline, yellow highlighter under 100+ */
+.ty-a .bb-h .t2{color:#4a55a2;font-weight:700;background:linear-gradient(transparent 62%,rgba(252,212,53,.75) 62%);padding:0 .12em;margin:0 -.04em}
+/* B: editorial, giant 100+ with stacked words */
+@media (min-width:861px){
+ .ty-b .bb-h{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center;white-space:normal!important;font-size:clamp(20px,2vw,28px)!important;line-height:1.15!important}
+ .ty-b .bb-h .t1{grid-column:1/-1;font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#4a55a2;margin-bottom:6px}
+ .ty-b .bb-h .t2{font-size:clamp(64px,8vw,116px);font-weight:700;line-height:.95;letter-spacing:-.05em;color:#4a55a2;background:none;padding:0}
+ .ty-b .bb-h .t3{font-weight:500;color:#0b1430;max-width:11ch}
+}
+@media (max-width:860px){.ty-b .bb-h .t1{display:block;font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#4a55a2;margin-bottom:8px}.ty-b .bb-h .t2{font-size:56px;font-weight:700;color:#4a55a2;letter-spacing:-.04em;line-height:1}.ty-b .bb-h .t3{display:block;margin-top:4px}}
+/* C: light/bold weight contrast */
+.ty-c .bb-h .t1,.ty-c .bb-h .t3{font-weight:300;color:#66718a}
+.ty-c .bb-h .t2{font-weight:700;color:#0b1430;background:#fcd435;padding:.02em .28em;border-radius:6px;margin:0 .1em}
+
+/* editorial 100+ options */
+.ty-e1 .bb-h,.ty-e2 .bb-h,.ty-e3 .bb-h,.ty-e4 .bb-h{white-space:normal!important;line-height:1.1!important}
+.ty-e1 .bb-h .t1,.ty-e2 .bb-h .t1,.ty-e3 .bb-h .t1,.ty-e4 .bb-h .t1{display:block;font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#4a55a2;margin-bottom:8px}
+.ty-e1 .bb-h .t2,.ty-e2 .bb-h .t2,.ty-e3 .bb-h .t2,.ty-e4 .bb-h .t2{font-weight:700;letter-spacing:-.05em;line-height:.95;background:none;padding:0;margin:0;font-size:clamp(60px,8vw,112px)}
+/* E1: giant indigo number + stacked words */
+.ty-e1 .bb-h{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center;font-size:clamp(20px,2vw,28px)!important}
+.ty-e1 .bb-h .t1{grid-column:1/-1}.ty-e1 .bb-h .t2{color:#4a55a2}.ty-e1 .bb-h .t3{font-weight:500;color:#0b1430;max-width:11ch}
+/* E2: navy number with yellow plus, words with yellow rule */
+.ty-e2 .bb-h{display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:center;font-size:clamp(19px,1.8vw,25px)!important}
+.ty-e2 .bb-h .t1{grid-column:1/-1}.ty-e2 .bb-h .t2{color:#0b1430}
+.ty-e2 .bb-h .t2::after{content:"";}
+.ty-e2 .bb-h .t3{font-weight:500;color:#0b1430;border-left:4px solid #fcd435;padding-left:18px;max-width:14ch}
+/* E3: outline number with yellow offset shadow */
+.ty-e3 .bb-h{display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:center;font-size:clamp(20px,2vw,28px)!important}
+.ty-e3 .bb-h .t1{grid-column:1/-1}
+.ty-e3 .bb-h .t2{color:transparent;-webkit-text-stroke:2.5px #4a55a2;text-shadow:5px 5px 0 #fcd435}
+.ty-e3 .bb-h .t3{font-weight:500;color:#0b1430;max-width:11ch}
+/* E4: number on top, one line of words with yellow rule below */
+.ty-e4 .bb-h{display:block;font-size:clamp(19px,1.9vw,26px)!important}
+.ty-e4 .bb-h .t2{display:block;color:#4a55a2;margin-bottom:12px}
+.ty-e4 .bb-h .t3{display:inline-block;font-weight:500;color:#0b1430;padding-bottom:10px;border-bottom:4px solid #fcd435}
+@media (max-width:860px){.ty-e1 .bb-h .t2,.ty-e2 .bb-h .t2,.ty-e3 .bb-h .t2,.ty-e4 .bb-h .t2{font-size:60px}.ty-e1 .bb-h,.ty-e2 .bb-h,.ty-e3 .bb-h{column-gap:14px;font-size:20px!important}.ty-e3 .bb-h .t2{-webkit-text-stroke-width:2px;text-shadow:3px 3px 0 #fcd435}}

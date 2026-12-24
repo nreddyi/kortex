@@ -3732,3 +3732,29 @@ body.ty-page .ty-bar i{transition:width 4s linear}
 .ib-a .ib-card h3{margin:0 0 5px}
 .ib-tx p{margin:0;font-size:13.5px;line-height:1.5;color:#66718a}
 .ib-tx p{font-size:15px;line-height:1.6}
+
+/* Core Values: expertise band under the cards */
+.ib-band{margin:20px auto 0;max-width:1200px;background:#0b1430;border-radius:24px;padding:clamp(30px,4vw,52px) clamp(24px,5vw,64px);text-align:center;position:relative;overflow:hidden;isolation:isolate}
+.ib-band::before{content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(74,85,162,.55),rgba(74,85,162,0) 70%);z-index:-1}
+.ib-band h3{margin:0 0 14px;font-size:clamp(24px,2.8vw,38px);font-weight:500;letter-spacing:-.03em;line-height:1.15;color:#fcd435}
+.ib-band p{margin:0 auto;max-width:860px;font-size:16px;line-height:1.7;color:rgba(255,255,255,.82)}
+@media (max-width:560px){.ib-band{border-radius:20px;text-align:left}.ib-band p{font-size:15px}}
+
+/* expertise band variants */
+.ib-band .bb-ic{display:none}
+.ib-band.bb-b,.ib-band.bb-c{display:flex;align-items:center;gap:clamp(20px,3.4vw,44px);text-align:left}
+.ib-band.bb-b .bb-ic,.ib-band.bb-c .bb-ic{display:grid;place-items:center;flex:none;width:84px;height:84px;border-radius:22px}
+.ib-band .bb-ic svg{width:40px;height:40px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ib-band .bb-tx{flex:1;min-width:0}
+.ib-band.bb-b .bb-tx p,.ib-band.bb-c .bb-tx p{margin:0;max-width:none}
+/* B: white corporate card, yellow icon, indigo accent */
+.ib-band.bb-b{background:#fff;border:1px solid #e3e8f4;border-left:6px solid #4a55a2;box-shadow:0 18px 50px rgba(11,20,48,.07);border-radius:20px}
+.ib-band.bb-b::before{display:none}
+.ib-band.bb-b .bb-ic{background:#fcd435}.ib-band.bb-b .bb-ic svg{stroke:#0b1430}
+.ib-band.bb-b h3{color:#0b1430}.ib-band.bb-b p{color:#4f586b}
+/* C: indigo gradient banner */
+.ib-band.bb-c{background:linear-gradient(120deg,#1c2e7a 0%,#4a55a2 100%);border-radius:24px}
+.ib-band.bb-c::before{display:none}
+.ib-band.bb-c .bb-ic{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.ib-band.bb-c .bb-ic svg{stroke:#fcd435}
+@media (max-width:700px){.ib-band.bb-b,.ib-band.bb-c{flex-direction:column;align-items:flex-start}.ib-band.bb-b .bb-ic,.ib-band.bb-c .bb-ic{width:64px;height:64px;border-radius:18px}.ib-band .bb-ic svg{width:30px;height:30px}}

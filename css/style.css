@@ -3820,3 +3820,4 @@ body.ty-page .ty-bar i{transition:width 4s linear}
 .ty-e4 .bb-h .t2{display:block;color:#4a55a2;margin-bottom:12px}
 .ty-e4 .bb-h .t3{display:inline-block;font-weight:500;color:#0b1430;padding-bottom:10px;border-bottom:4px solid #fcd435}
 @media (max-width:860px){.ty-e1 .bb-h .t2,.ty-e2 .bb-h .t2,.ty-e3 .bb-h .t2,.ty-e4 .bb-h .t2{font-size:60px}.ty-e1 .bb-h,.ty-e2 .bb-h,.ty-e3 .bb-h{column-gap:14px;font-size:20px!important}.ty-e3 .bb-h .t2{-webkit-text-stroke-width:2px;text-shadow:3px 3px 0 #fcd435}}
+.sx-badge{padding:5px!important;gap:0!important}
